@@ -655,7 +655,7 @@ elseif CLIENT then
                 for i = 1, #abilityText do
                     if StringSub(abilityText, i, i) ~= " " then continue end
 
-                    local lineWidth = MathMax((GetTextWidth(StringSub(abilityText, 1, i - 1))), (GetTextWidth(StringSub(abilityText, i + 1))))
+                    local lineWidth = MathMax(GetTextWidth(StringSub(abilityText, 1, i - 1)), GetTextWidth(StringSub(abilityText, i + 1)))
                     if lineWidth < splitWidth then
                         splitIndex = i
                         splitWidth = lineWidth
