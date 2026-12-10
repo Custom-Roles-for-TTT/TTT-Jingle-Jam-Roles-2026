@@ -1371,7 +1371,8 @@ globals = {
     "EVENT_TRAINER_CAPTURE",
     "ROLE_AMNESIAC",
     "ROLE_FRIEND",
-    "ROLE_TRAINER"
+    "ROLE_TRAINER",
+    "WIN_TRAINER"
 }
 std = {
     globals = {
