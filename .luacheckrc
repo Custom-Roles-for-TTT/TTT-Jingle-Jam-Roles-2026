@@ -1370,8 +1370,8 @@ globals = {
     "AMNESIAC_TYPE_TRIGGER",
     "EVENT_TRAINER_CAPTURE",
     "ROLE_AMNESIAC",
-    "ROLE_TRAINER",
-    "WIN_TRAINER"
+    "ROLE_FRIEND",
+    "ROLE_TRAINER"
 }
 std = {
     globals = {
