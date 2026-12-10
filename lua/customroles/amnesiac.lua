@@ -140,22 +140,6 @@ function AMNESIAC:RegisterStatus(statusId, material, isBuff)
     AMNESIAC.Statuses[statusId] = status
 end
 
-------------------
--- FILE LOADING --
-------------------
-
-local triggerFiles, _ = file.Find("amnesiac_abilities/triggers/*.lua", "LUA")
-for _, fil in ipairs(triggerFiles) do
-    if SERVER then AddCSLuaFile("amnesiac_abilities/triggers/" .. fil) end
-    include("amnesiac_abilities/triggers/" .. fil)
-end
-
-local effectFiles, _ = file.Find("amnesiac_abilities/effects/*.lua", "LUA")
-for _, fil in ipairs(effectFiles) do
-    if SERVER then AddCSLuaFile("amnesiac_abilities/effects/" .. fil) end
-    include("amnesiac_abilities/effects/" .. fil)
-end
-
 ----------------------
 -- ABILITY HELPERS --
 ----------------------
@@ -796,3 +780,19 @@ elseif CLIENT then
 end
 
 RegisterRole(ROLE)
+
+------------------
+-- FILE LOADING --
+------------------
+
+local triggerFiles, _ = file.Find("amnesiac_abilities/triggers/*.lua", "LUA")
+for _, fil in ipairs(triggerFiles) do
+    if SERVER then AddCSLuaFile("amnesiac_abilities/triggers/" .. fil) end
+    include("amnesiac_abilities/triggers/" .. fil)
+end
+
+local effectFiles, _ = file.Find("amnesiac_abilities/effects/*.lua", "LUA")
+for _, fil in ipairs(effectFiles) do
+    if SERVER then AddCSLuaFile("amnesiac_abilities/effects/" .. fil) end
+    include("amnesiac_abilities/effects/" .. fil)
+end
