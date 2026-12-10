@@ -64,8 +64,6 @@ ROLE.onroleassigned = function(ply)
     end
 end
 
-RegisterRole(ROLE)
-
 AMNESIAC_TYPE_TRIGGER = 0
 AMNESIAC_TYPE_EFFECT = 1
 
@@ -362,7 +360,7 @@ if SERVER then
     -- ABILITY REVEAL --
     --------------------
 
-    AddHook("TTTEndRound", "Amnesiac_TTTEndRound", function(result)
+    local function Amnesiac_TTTEndRound(result)
         for _, p in PlayerIterator() do
             if not p:IsAmnesiac() then continue end
 
@@ -371,7 +369,7 @@ if SERVER then
 
             p:QueueMessage(MSG_PRINTTALK, "Your ability was: " .. abilityText)
         end
-    end)
+    end
 
     --------------------
     -- TARGET HELPERS --
@@ -487,9 +485,19 @@ if SERVER then
         AMNESIAC:Cleanup(ply)
     end)
 
-    AddHook("PlayerDisconnected", "Amnesiac_PlayerDisconnected", function(ply)
+    local function Amnesiac_PlayerDisconnected(ply)
         AMNESIAC:Cleanup(ply)
-    end)
+    end
+
+    ------------------
+    -- REGISTRATION --
+    ------------------
+
+    ROLE.registeredhooks = {
+        ["PlayerDisconnected"] = Amnesiac_PlayerDisconnected,
+        ["TTTEndRound"] = Amnesiac_TTTEndRound
+    }
+
 elseif CLIENT then
     local client
 
@@ -505,16 +513,16 @@ elseif CLIENT then
     -- STATUS EFFECTS --
     --------------------
 
-    AddHook("HUDPaintBackground", "Amnesiac_Status_HUDPaintBackground", function()
+    local function Amnesiac_Status_HUDPaintBackground()
         if not IsPlayer(client) then client = LocalPlayer() end
 
         local isActive = client:IsActive()
         for _, status in pairs(AMNESIAC.Statuses) do
             CRHUD:PaintStatusEffect(isActive and client:GetNWBool(status.NWKey), status.IsBuff and ROLE_COLORS[ROLE_INNOCENT] or ROLE_COLORS[ROLE_TRAITOR], status.Material, "Amnesiac_" .. status.Id)
         end
-    end)
+    end
 
-    AddHook("Think", "Amnesiac_Status_Think", function()
+    local function Amnesiac_Status_Think()
         if not IsPlayer(client) then client = LocalPlayer() end
 
         local now = CurTime()
@@ -559,13 +567,13 @@ elseif CLIENT then
                 p.AmnesiacStatusNextPart = nil
             end
         end
-    end)
+    end
 
-    AddHook("EntityRemoved", "Amnesiac_Status_EntityRemoved", function(ent)
+    local function Amnesiac_Status_EntityRemoved(ent)
         if not ent.AmnesiacStatusEmitter then return end
         ent.AmnesiacStatusEmitter:Finish()
         ent.AmnesiacStatusEmitter = nil
-    end)
+    end
 
     local characterMargin = 2
     local characterWidth = 18
@@ -584,7 +592,7 @@ elseif CLIENT then
         ability_offset_y:SetInt(ability_offset_y:GetDefault())
     end)
 
-    AddHook("TTTSettingsRolesTabSections", "Amnesiac_TTTSettingsRolesTabSections", function(role, parentForm)
+    local function Amnesiac_TTTSettingsRolesTabSections(role, parentForm)
         if role ~= ROLE_AMNESIAC then return end
 
         local combobox = parentForm:ComboBox(LANG.GetTranslation("amnesiac_config_ability_alignment_x"), "ttt_amnesiac_ability_alignment_x")
@@ -594,7 +602,7 @@ elseif CLIENT then
         parentForm:NumSlider(LANG.GetTranslation("amnesiac_config_ability_offset_y"), "ttt_amnesiac_ability_offset_y", 0, ScrH() - characterHeight, 0)
         parentForm:Button(LANG.GetTranslation("amnesiac_config_ability_offset_reset"), "ttt_amnesiac_ability_offset_reset")
         return true
-    end)
+    end
 
     ---------------------
     -- ABILITY OVERLAY --
@@ -626,7 +634,7 @@ elseif CLIENT then
     local abilityBitMask
     local nextLetterReveal
 
-    AddHook("HUDPaint", "Amnesiac_HUDPaint", function()
+    local function Amnesiac_HUDPaint()
         if not IsPlayer(client) then client = LocalPlayer() end
 
         if not client:IsActive() or (not client:IsAmnesiac() and not client:GetNWBool("TTTAmnesiacNonAmnesiacAbility")) then return end
@@ -655,7 +663,7 @@ elseif CLIENT then
                 for i = 1, #abilityText do
                     if StringSub(abilityText, i, i) ~= " " then continue end
 
-                    local lineWidth = MathMax((GetTextWidth(StringSub(abilityText, 1, i - 1))), (GetTextWidth(StringSub(abilityText, i + 1))))
+                    local lineWidth = MathMax(GetTextWidth(StringSub(abilityText, 1, i - 1)), GetTextWidth(StringSub(abilityText, i + 1)))
                     if lineWidth < splitWidth then
                         splitIndex = i
                         splitWidth = lineWidth
@@ -735,7 +743,7 @@ elseif CLIENT then
 
             y = y + characterHeight + characterMargin
         end
-    end)
+    end
 
     -------------
     -- CLEANUP --
@@ -773,4 +781,18 @@ elseif CLIENT then
 
         return html
     end)
+
+    ------------------
+    -- REGISTRATION --
+    ------------------
+
+    ROLE.registeredhooks = {
+        ["EntityRemoved"] = Amnesiac_Status_EntityRemoved,
+        ["HUDPaint"] = Amnesiac_HUDPaint,
+        ["HUDPaintBackground"] = Amnesiac_Status_HUDPaintBackground,
+        ["TTTSettingsRolesTabSections"] = Amnesiac_TTTSettingsRolesTabSections,
+        ["Think"] = Amnesiac_Status_Think
+    }
 end
+
+RegisterRole(ROLE)
