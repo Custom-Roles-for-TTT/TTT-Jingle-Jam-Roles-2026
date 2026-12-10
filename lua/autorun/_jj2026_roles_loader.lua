@@ -1,3 +1,3 @@
 if SERVER then
-    resource.AddWorkshop("TODO")
+    resource.AddWorkshop("3832370144")
 end
