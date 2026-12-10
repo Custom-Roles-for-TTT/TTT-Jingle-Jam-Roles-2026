@@ -1368,7 +1368,10 @@ globals = {
     "AMNESIAC_TIMING_ONGOING",
     "AMNESIAC_TYPE_EFFECT",
     "AMNESIAC_TYPE_TRIGGER",
-    "ROLE_AMNESIAC"
+    "EVENT_TRAINER_CAPTURE",
+    "ROLE_AMNESIAC",
+    "ROLE_TRAINER",
+    "WIN_TRAINER"
 }
 std = {
     globals = {
