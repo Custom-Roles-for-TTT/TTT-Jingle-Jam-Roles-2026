@@ -1358,6 +1358,10 @@ globals = {
     "Randomat",
     "TTTKP",
     "TTTPAP",
+    "TTTTrophies",
+
+    -- Trophies Globals
+    "RegisterTTTTrophy",
 
     -- JJ26 Roles
     "AMNESIAC",
