@@ -139,15 +139,10 @@ if SERVER then
         end
 
         -- If the Trainer's Friend dies
-        if ply.TTTIsTrainerFriend then
-            -- Find the trainer that they belong to and kill them too
-            for _, p in PlayerIterator() do
-                if not p:IsActiveTrainer() then continue end
-                if p.TTTTrainerFriend ~= ply then continue end
-                p:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_FRIEND] .. " has lost their battle")
-                p:Kill()
-                break
-            end
+        if ply.TTTIsTrainerFriend and IsPlayer(ply.TTTTrainer) then
+            -- Kill the trainer that they belong to too
+            ply.TTTTrainer:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_FRIEND] .. " has lost their battle")
+            ply.TTTTrainer:Kill()
         end
 
         -- If a Trainer's Friend's target dies, the battle is over
@@ -251,6 +246,7 @@ if SERVER then
 
         target:QueueMessage(MSG_PRINTBOTH, "You have been captured by " .. ROLE_STRINGS_EXT[ROLE_TRAINER] .. "!")
         self:SetProperty("TTTTrainerFriend", target)
+        target.TTTTrainer = self
         target.TTTIsTrainerFriend = true
         target:SetRole(ROLE_FRIEND)
         target:StripRoleWeapons()
@@ -371,6 +367,7 @@ if SERVER then
         for _, v in PlayerIterator() do
             v:ClearProperty("TTTTrainerFriend")
             v:ClearProperty("TTTTrainerTarget")
+            v.TTTTrainer = nil
             v.TTTIsTrainerFriend = nil
             v.TTTIsTrainerFriendTarget = nil
             v.TTTTrainerCredits = nil
