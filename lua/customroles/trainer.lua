@@ -153,6 +153,7 @@ if SERVER then
 
                 -- If the player who died was a Trainer's Friend's target, return that Friend to the Friend Cube
                 if p.TTTTrainerFriend.TTTTrainerTarget == ply then
+                    ply.TTTTrainerKilled = p
                     trainer_wins = true
                     p:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_FRIEND] .. " has won their battle! You can now relax... or risk a few more battles for fun")
                     p:TrainerReturn()
@@ -368,6 +369,7 @@ if SERVER then
             v:ClearProperty("TTTTrainerFriend")
             v:ClearProperty("TTTTrainerTarget")
             v.TTTTrainer = nil
+            v.TTTTrainerKilled = nil
             v.TTTIsTrainerFriend = nil
             v.TTTIsTrainerFriendTarget = nil
             v.TTTTrainerCredits = nil
