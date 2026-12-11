@@ -1,6 +1,7 @@
 AddCSLuaFile()
 
 local hook = hook
+local ipairs = ipairs
 local net = net
 local player = player
 local table = table
@@ -264,6 +265,9 @@ if SERVER then
 
         local wep = self:GetWeapon("weapon_trn_friendcube")
         if IsValid(wep) then
+            if wep.PAPUpgrade then
+                self.TTTTrainerPAPUpgrade = wep.PAPUpgrade
+            end
             wep:Remove()
         end
 
@@ -275,6 +279,9 @@ if SERVER then
 
         local friend = self.TTTTrainerFriend
         friend:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_TRAINER] .. " is sending you to battle " .. target:Nick() .. "!")
+
+        local hp = friend:Health()
+        local maxhealth = friend:GetMaxHealth()
 
         -- Set this to prevent the player from getting their loadout back
         friend.Resurrecting = true
@@ -288,6 +295,9 @@ if SERVER then
             friend.hat:SetNoDraw(false)
         end
         friend:Spawn()
+        friend:SetHealth(hp)
+        friend:SetMaxHealth(maxhealth)
+
         if friend.TTTTrainerEquipment then
             friend.equipment_items = friend.TTTTrainerEquipment
             friend:SendEquipment()
@@ -356,7 +366,23 @@ if SERVER then
         friend.TTTTrainerTarget.TTTIsTrainerFriendTarget = nil
         friend:ClearProperty("TTTTrainerTarget", {self, friend})
 
-        self:Give("weapon_trn_friendcube")
+        -- If this was PAP'd, reapply the upgrade, heal the Friend, and give them maximum ammo
+        local wep = self:Give("weapon_trn_friendcube")
+        if TTTPAP and self.TTTTrainerPAPUpgrade then
+            TTTPAP:ApplyUpgrade(wep, self.TTTTrainerPAPUpgrade)
+
+            friend:SetHealth(friend:GetMaxHealth())
+            for weap, _ in ipairs(friend:GetWeapons()) do
+                if weap.Primary and weap.Primary.ClipSize and weap.Primary.ClipSize > 0 then
+                    weap:SetClip1(weap.Primary.ClipSize)
+                end
+
+                if weap.Secondary and weap.Secondary.ClipSize and weap.Secondary.ClipSize > 0 then
+                    weap:SetClip2(weap.Secondary.ClipSize)
+                end
+            end
+        end
+
         self:SelectWeapon("weapon_trn_friendcube")
     end
 
@@ -374,6 +400,7 @@ if SERVER then
             v.TTTIsTrainerFriendTarget = nil
             v.TTTTrainerCredits = nil
             v.TTTTrainerEquipment = nil
+            v.TTTTrainerPAPUpgrade = nil
             timer.Remove("TTTTrainerBattleTime_" .. v:SteamID64())
         end
 
