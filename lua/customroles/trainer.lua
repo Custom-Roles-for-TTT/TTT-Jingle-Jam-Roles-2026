@@ -133,8 +133,10 @@ if SERVER then
         -- If the Trainer dies, clear target state
         if ply:IsTrainer() and ply:TrainerHasFriend() then
             local friend = ply.TTTTrainerFriend
-            friend.TTTTrainerTarget.TTTIsTrainerFriendTarget = nil
-            friend:ClearProperty("TTTTrainerTarget", {ply, friend})
+            if IsPlayer(friend.TTTTrainerTarget) then
+                friend.TTTTrainerTarget.TTTIsTrainerFriendTarget = nil
+                friend:ClearProperty("TTTTrainerTarget", {ply, friend})
+            end
             friend:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_TRAINER] .. " has been killed and they take you with them")
             friend:Kill()
         end
@@ -161,6 +163,12 @@ if SERVER then
                 end
             end
         end
+    end
+
+    local function Trainer_PlayerCanPickupWeapon(ply, wep)
+        if not IsValid(ply) then return end
+
+        if ply.TTTIsTrainerFriend and not IsPlayer(ply.TTTTrainerTarget) then return false end
     end
 
     -----------
@@ -200,9 +208,10 @@ if SERVER then
         target:EmitSound(capturesound)
 
         target:Spectate(OBS_MODE_CHASE)
-        target:SpectateEntity(target)
+        target:SpectateEntity(trainer)
         target:DrawViewModel(false)
         target:DrawWorldModel(false)
+        target:SetNoDraw(true)
         if IsValid(target.hat) then
             target.hat:SetNoDraw(true)
         end
@@ -211,13 +220,15 @@ if SERVER then
 
         playerWeapons[sID64] = {}
 
+        local active = target:GetActiveWeapon()
         for _, v in pairs(target:GetWeapons()) do
             local class = WEPS.GetClass(v)
             TableInsert(playerWeapons[sID64], {
                 class = class,
                 clip1 = v:Clip1(),
                 clip2 = v:Clip2(),
-                PAPUpgrade = v.PAPUpgrade
+                PAPUpgrade = v.PAPUpgrade,
+                active = v == active
             })
             target:StripWeapon(class)
         end
@@ -279,6 +290,7 @@ if SERVER then
 
         local friend = self.TTTTrainerFriend
         friend:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_TRAINER] .. " is sending you to battle " .. target:Nick() .. "!")
+        friend:SetProperty("TTTTrainerTarget", target, {self, friend})
 
         local hp = friend:Health()
         local maxhealth = friend:GetMaxHealth()
@@ -315,7 +327,7 @@ if SERVER then
         end)
 
         local sID64 = friend:SteamID64()
-
+        local active
         for _, data in ipairs(playerWeapons[sID64]) do
             wep = friend:Give(data.class)
             if not IsValid(wep) then continue end
@@ -328,11 +340,19 @@ if SERVER then
                 wep:SetClip2(data.clip2)
             end
 
+            if data.active then
+                active = data.class
+            end
+
             if TTTPAP and data.PAPUpgrade then
                 TTTPAP:ApplyUpgrade(wep, data.PAPUpgrade)
             end
         end
         playerWeapons[sID64] = nil
+
+        if active then
+            friend:SelectWeapon(active)
+        end
 
         net.Start("TTT_TrainerCaptureEffect")
             net.WriteBool(false)
@@ -340,8 +360,6 @@ if SERVER then
         net.Broadcast()
 
         friend:EmitSound(releasesound)
-
-        friend:SetProperty("TTTTrainerTarget", target, {self, friend})
 
         -- Start a timer to automatically return the player to their cube if the battle isn't over yet
         local battleTime = battle_time:GetInt()
@@ -423,6 +441,7 @@ if SERVER then
 
     ROLE.registeredhooks = {
         ["DoPlayerDeath"] = Trainer_DoPlayerDeath,
+        ["PlayerCanPickupWeapon"] = Trainer_PlayerCanPickupWeapon,
         ["ScalePlayerDamage"] = Trainer_ScalePlayerDamage,
         ["TTTEndRound"] = Trainer_TTTEndRound,
         ["TTTKarmaGivePenalty"] = Trainer_TTTKarmaGivePenalty,
@@ -530,6 +549,12 @@ if CLIENT then
         end)
     end
 
+    local function EnableFriendTargetHighlights()
+        AddHook("PreDrawHalos", "Trainer_Highlight_PreDrawHalos", function()
+            HaloAdd({client.TTTTrainerTarget}, ROLE_COLORS[ROLE_TRAITOR], 1, 1, 1, true, true)
+        end)
+    end
+
     AddHook("TTTUpdateRoleState", "Trainer_Highlight_TTTUpdateRoleState", function()
         client = LocalPlayer()
 
@@ -546,6 +571,11 @@ if CLIENT then
         if client:IsTrainer() and IsLivingPlayer(client.TTTTrainerFriend) and IsLivingPlayer(client.TTTTrainerFriend.TTTTrainerTarget) then
             if not vision_enabled then
                 EnableTrainerTargetHighlights()
+                vision_enabled = true
+            end
+        elseif client:IsFriend() and IsLivingPlayer(client.TTTTrainerTarget) then
+            if not vision_enabled then
+                EnableFriendTargetHighlights()
                 vision_enabled = true
             end
         else
