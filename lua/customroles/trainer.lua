@@ -163,6 +163,12 @@ if SERVER then
         end
     end
 
+    local function Trainer_PlayerCanPickupWeapon(ply, wep)
+        if not IsValid(ply) then return end
+
+        if ply.TTTIsTrainerFriend and not IsPlayer(ply.TTTTrainerTarget) then return false end
+    end
+
     -----------
     -- KARMA --
     -----------
@@ -282,6 +288,7 @@ if SERVER then
 
         local friend = self.TTTTrainerFriend
         friend:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_TRAINER] .. " is sending you to battle " .. target:Nick() .. "!")
+        friend:SetProperty("TTTTrainerTarget", target, {self, friend})
 
         local hp = friend:Health()
         local maxhealth = friend:GetMaxHealth()
@@ -351,8 +358,6 @@ if SERVER then
         net.Broadcast()
 
         friend:EmitSound(releasesound)
-
-        friend:SetProperty("TTTTrainerTarget", target, {self, friend})
 
         -- Start a timer to automatically return the player to their cube if the battle isn't over yet
         local battleTime = battle_time:GetInt()
@@ -434,6 +439,7 @@ if SERVER then
 
     ROLE.registeredhooks = {
         ["DoPlayerDeath"] = Trainer_DoPlayerDeath,
+        ["PlayerCanPickupWeapon"] = Trainer_PlayerCanPickupWeapon,
         ["ScalePlayerDamage"] = Trainer_ScalePlayerDamage,
         ["TTTEndRound"] = Trainer_TTTEndRound,
         ["TTTKarmaGivePenalty"] = Trainer_TTTKarmaGivePenalty,
