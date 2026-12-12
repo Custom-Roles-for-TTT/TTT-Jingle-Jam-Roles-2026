@@ -27,8 +27,6 @@ ROLE.shortdesc = "Starts as a Jester but becomes an Independent when damaged eno
 
 ROLE.team = ROLE_TEAM_JESTER
 
-ROLE.shop = {}
-
 ROLE.isactive = function(ply)
     return ply:IsIndependentTeam()
 end
@@ -85,46 +83,12 @@ ROLE.convars = {
         cvar = "ttt_ahab_harpoon_refill_radius",
         type = ROLE_CONVAR_TYPE_NUM,
         decimal = 1
+    },
+    {
+        cvar = "ttt_ahab_harpoon_weaponid",
+        type = ROLE_CONVAR_TYPE_TEXT
     }
 }
-
--- Use the first harpoon class that the server actually has
-local defaultHarpoonClasses = {"ttt_m9k_harpoon", "weapon_ttt_hwapoon"}
-local harpoonClass = nil
-
-for _, v in pairs(defaultHarpoonClasses) do
-    if util.WeaponForClass(v) ~= nil then
-        harpoonClass = v
-        break
-    end
-end
-
-local function GetHarpoonClass()
-    if harpoonClass then return harpoonClass end
-
-    for _, v in pairs(defaultHarpoonClasses) do
-        if util.WeaponForClass(v) ~= nil or weapons.GetStored(v) ~= nil then
-            harpoonClass = v
-            return harpoonClass
-        end
-    end
-
-    return nil
-end
-
-ROLE.selectionpredicate = function()
-    for _, v in pairs(defaultHarpoonClasses) do
-        if util.WeaponForClass(v) ~= nil then
-            return true
-        end
-    end
-
-    return false
-end
-
-local function IsWorkingAhab(ply)
-    return ply:IsActiveAhab() and ply:GetNWBool("AhabActive", false) and not ply:IsRoleAbilityDisabled()
-end
 
 -- Shared convars
 local ahab_initial_harpoon_delay = CreateConVar("ttt_ahab_initial_harpoon_delay", "30", FCVAR_REPLICATED, "Delay in seconds after activating before Ahab gets their first harpoon (immune to all damage during this time)", 0, 120)
@@ -137,8 +101,40 @@ local ahab_target_suicide_success = CreateConVar("ttt_ahab_target_suicide_succes
 local ahab_kill_on_fail = CreateConVar("ttt_ahab_kill_on_fail", "1", FCVAR_REPLICATED, "Whether Ahab dies if they fail to kill their target", 0, 1)
 local ahab_kill_on_success = CreateConVar("ttt_ahab_kill_on_success", "1", FCVAR_REPLICATED, "Whether Ahab dies upon successfully killing their target", 0, 1)
 local ahab_harpoon_refill_radius = CreateConVar("ttt_ahab_harpoon_refill_radius", "10", FCVAR_REPLICATED, "Distance (in meters) Ahab must be within of their target to get a harpoon", 1, 500)
+local ahab_harpoon_weaponid = CreateConVar("ttt_ahab_harpoon_weaponid", "ttt_m9k_harpoon", FCVAR_REPLICATED, "Id of the harpoon weapon to give to Ahab", 1, 500)
 
-function SetAhabTeam(isIndependent)
+-- Use the first harpoon class that the server actually has
+local default_weaponids = {"ttt_m9k_harpoon", "weapon_ttt_hwapoon"}
+local harpoonClass
+
+local function GetHarpoonClass()
+    if harpoonClass then return harpoonClass end
+
+    local config_weapon = ahab_harpoon_weaponid:GetString()
+    local weapon_options = table.Add({}, default_weaponids)
+    -- Insert this ID at the start of the table if it's not already there
+    if not table.HasValue(weapon_options, config_weapon) then
+        table.insert(weapon_options, 0, config_weapon)
+    end
+
+    -- Find the first weapon in the list (which has the config value first) that exists
+    for _, v in pairs(weapon_options) do
+        if util.WeaponForClass(v) ~= nil then
+            harpoonClass = v
+            return harpoonClass
+        end
+    end
+end
+
+ROLE.selectionpredicate = function()
+    return IsValid(GetHarpoonClass())
+end
+
+local function IsWorkingAhab(ply)
+    return ply:IsActiveAhab() and ply:GetNWBool("AhabActive", false) and not ply:IsRoleAbilityDisabled()
+end
+
+local function SetAhabTeam(isIndependent)
     INDEPENDENT_ROLES[ROLE_AHAB] = isIndependent
     JESTER_ROLES[ROLE_AHAB] = not isIndependent
 
@@ -194,7 +190,6 @@ if SERVER then
         local sid64 = ply:SteamID64()
         timer.Remove("AhabInitialHarpoon_" .. sid64)
         timer.Remove("AhabHarpoonRefill_" .. sid64)
-        ply.harpoonTimerRunning = false
 
         ahabProximityTime[sid64] = nil
         ahabLastProgressSent[sid64] = nil
@@ -212,21 +207,18 @@ if SERVER then
             return
         end
 
-        if ply.harpoonTimerRunning then return end
+        if timer.Exists("AhabHarpoonRefill_" .. sid64) and timer.TimeLeft("AhabHarpoonRefill_" .. sid64) > 0 then return end
 
         local delay = isFirstHarpoon and ahab_initial_harpoon_delay:GetInt() or ahab_harpoon_refill_delay:GetInt()
         timer.Create("AhabHarpoonRefill_" .. sid64, delay, 1, function()
             if IsWorkingAhab(ply) then
                 GiveAhabHarpoon(ply)
             end
-
-            ply.harpoonTimerRunning = false
         end)
 
         net.Start("TTT_Ahab_HarpoonThrown")
             net.WriteFloat(delay)
         net.Send(ply)
-        ply.harpoonTimerRunning = true
     end
 
     local function ActivateAhab(ply, target)
@@ -246,9 +238,7 @@ if SERVER then
             ply:SetHealth(ply:GetMaxHealth())
         end
 
-        for _, wep in ipairs(ply:GetWeapons()) do
-            ply:StripWeapon(wep:GetClass())
-        end
+        ply:StripWeapons()
 
         ply:Give("weapon_ttt_unarmed")
         ply:Give("weapon_zm_carry")
@@ -273,8 +263,7 @@ if SERVER then
 
         local class = WEPS.GetClass(wep)
 
-        if class == "weapon_ttt_hwapoon" or
-            class == "ttt_m9k_harpoon" or
+        if class == GetHarpoonClass() or
             class == "weapon_ttt_unarmed" or
             class == "weapon_zm_carry" or
             class == "weapon_zm_improvised" then
@@ -424,12 +413,15 @@ if SERVER then
         if not IsPlayer(ahab) then return end
         ClearAhabTimers(ahab)
         ahab:SetNWBool("AhabSuccess", true)
-        ahab:QueueMessage(MSG_PRINTBOTH, msg)
+
+        local messageSuffix = ""
 
         if ahab_kill_on_success:GetBool() and ahab:Alive() and not ahab:IsSpec() then
             ahab:Kill()
-            ahab:QueueMessage(MSG_PRINTBOTH, "Yer hunt is complete, and ye can rest at last...")
+            messageSuffix = " Ye can rest at last..."
         end
+
+        ahab:QueueMessage(MSG_PRINTBOTH, msg .. messageSuffix)
     end
 
     local function Ahab_PlayerDeath(victim, infl, attacker)
@@ -493,7 +485,6 @@ if SERVER then
 
     local function Ahab_PrepareRound()
         SetAhabTeam(false)
-        ahabDamageTaken = {}
         ahabProximityTime = {}
 
         for _, ply in PlayerIterator() do
@@ -516,17 +507,14 @@ if SERVER then
     end)
 
     ROLE.registeredhooks = {
-        ["PlayerDeath"] = Ahab_PlayerDeath,
-        ["PlayerDisconnected"] = Ahab_PlayerDisconnected,
         ["EntityTakeDamage"] = Ahab_EntityTakeDamage,
-        ["Think"] = Ahab_Think,
-        ["TTTCheckForWin"] = Ahab_TTTCheckForWin,
-        ["TTTPrintResultMessage"] = Ahab_TTTPrintResultMessage,
-        ["TTTWinCheckBlocks"] = Ahab_TTTWinCheckBlocks,
-        ["PlayerDroppedWeapon"] = Ahab_PlayerDroppedWeapon,
         ["KeyPress"] = Ahab_KeyPress,
         ["PlayerCanPickupWeapon"] = Ahab_PlayerCanPickupWeapon,
-        ["PrepareRound"] = Ahab_PrepareRound
+        ["PlayerDeath"] = Ahab_PlayerDeath,
+        ["PlayerDisconnected"] = Ahab_PlayerDisconnected,
+        ["PlayerDroppedWeapon"] = Ahab_PlayerDroppedWeapon,
+        ["PrepareRound"] = Ahab_PrepareRound,
+        ["Think"] = Ahab_Think
     }
 end
 
@@ -538,15 +526,9 @@ if CLIENT then
 
     local function GetAhabTarget(client)
         local targetSID = client:GetNWString("AhabTarget", "")
-        if not targetSID or #targetSID == 0 then return nil end
+        if not targetSID then return nil end
 
-        for _, ply in PlayerIterator() do
-            if IsValid(ply) and ply:Alive() and not ply:IsSpec() and ply:SteamID64() == targetSID then
-                return ply
-            end
-        end
-
-        return nil
+        return player.GetBySteamID64(targetSID)
     end
 
     local radiusVelocity = Vector(0, 0, 80)
@@ -812,8 +794,9 @@ if CLIENT then
         if role == ROLE_AHAB then
             local jesterColor = GetRoleTeamColor(ROLE_TEAM_JESTER)
             local indepColor = GetRoleTeamColor(ROLE_TEAM_INDEPENDENT)
-            local html = ROLE_STRINGS[ROLE_AHAB] .. " starts on the <span style='color: rgb(" .. jesterColor.r .. ", " .. jesterColor.g .. ", " .. jesterColor.b .. ")'>Jester team</span>."
-            html = html .. "<span style='display: block; margin-top: 10px;'>Once another player deals enough damage to them, they become an <span style='color: rgb(" .. indepColor.r .. ", " .. indepColor.g .. ", " .. indepColor.b .. ")'>Independent</span> who must hunt their attacker down with harpoons.</span>"
+            local html = ROLE_STRINGS[ROLE_AHAB] .. " starts on the <span style='color: rgb(" .. jesterColor.r .. ", " .. jesterColor.g .. ", " .. jesterColor.b .. ")'>" .. LANG.GetTranslation("jester") .. " team</span>."
+            html = html .. "<span style='display: block; margin-top: 10px;'>Once another player deals enough damage to them, they become an <span style='color: rgb(" .. indepColor.r .. ", " .. indepColor.g .. ", " .. indepColor.b .. ")'>" .. LANG.GetTranslation("independent") .. "</span> who must hunt their attacker down with harpoons.</span>"
+            html = html .. "<span style='display: block; margin-top: 10px;'>After throwing a harpoon, " .. ROLE_STRINGS[ROLE_AHAB] .. " is given a new harpoon after a set time or, optionally, after spending a set time in close proximity to their target</span>"
             return html
         end
     end)
@@ -824,17 +807,14 @@ if CLIENT then
     end)
 
     ROLE.registeredhooks = {
-        ["TTTEventFinishIconText"] = Ahab_TTTEventFinishIconText,
-        ["TTTEventFinishText"] = Ahab_TTTEventFinishText,
-        ["TTTScoringWinTitle"] = Ahab_TTTScoringWinTitle,
-        ["TTTTargetIDPlayerTargetIcon"] = Ahab_TTTTargetIDPlayerTargetIcon,
-        ["OnSpawnMenuOpen"] = Ahab_OnSpawnMenuOpen,
         ["HUDPaint"] = Ahab_HUDPaint,
-        ["TTTScoringSecondaryWins"] = Ahab_TTTScoringSecondaryWins,
+        ["OnSpawnMenuOpen"] = Ahab_OnSpawnMenuOpen,
         ["Think"] = {
             ["Ahab_InvulnerableEmitter_Think"] = Ahab_InvulnerableEmitter_Think,
             ["Ahab_Radius_Think"] = Ahab_Radius_Think
-        }
+        },
+        ["TTTScoringSecondaryWins"] = Ahab_TTTScoringSecondaryWins,
+        ["TTTTargetIDPlayerTargetIcon"] = Ahab_TTTTargetIDPlayerTargetIcon
     }
 
     net.Receive("TTT_Ahab_HarpoonThrown", function()
