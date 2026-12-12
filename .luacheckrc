@@ -1358,6 +1358,10 @@ globals = {
     "Randomat",
     "TTTKP",
     "TTTPAP",
+    "TTTTrophies",
+
+    -- Trophies Globals
+    "RegisterTTTTrophy",
 
     -- JJ26 Roles
     "AMNESIAC",
@@ -1368,8 +1372,12 @@ globals = {
     "AMNESIAC_TIMING_ONGOING",
     "AMNESIAC_TYPE_EFFECT",
     "AMNESIAC_TYPE_TRIGGER",
+    "EVENT_TRAINER_CAPTURE",
     "ROLE_AHAB",
-    "ROLE_AMNESIAC"
+    "ROLE_AMNESIAC",
+    "ROLE_FRIEND",
+    "ROLE_TRAINER",
+    "WIN_TRAINER"
 }
 std = {
     globals = {
