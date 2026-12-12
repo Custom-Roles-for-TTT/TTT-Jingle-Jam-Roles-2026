@@ -547,6 +547,12 @@ if CLIENT then
         end)
     end
 
+    local function EnableFriendTargetHighlights()
+        AddHook("PreDrawHalos", "Trainer_Highlight_PreDrawHalos", function()
+            HaloAdd({client.TTTTrainerTarget}, ROLE_COLORS[ROLE_TRAITOR], 1, 1, 1, true, true)
+        end)
+    end
+
     AddHook("TTTUpdateRoleState", "Trainer_Highlight_TTTUpdateRoleState", function()
         client = LocalPlayer()
 
@@ -563,6 +569,11 @@ if CLIENT then
         if client:IsTrainer() and IsLivingPlayer(client.TTTTrainerFriend) and IsLivingPlayer(client.TTTTrainerFriend.TTTTrainerTarget) then
             if not vision_enabled then
                 EnableTrainerTargetHighlights()
+                vision_enabled = true
+            end
+        elseif client:IsFriend() and IsLivingPlayer(client.TTTTrainerTarget) then
+            if not vision_enabled then
+                EnableFriendTargetHighlights()
                 vision_enabled = true
             end
         else
