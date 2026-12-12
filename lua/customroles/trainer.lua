@@ -133,8 +133,10 @@ if SERVER then
         -- If the Trainer dies, clear target state
         if ply:IsTrainer() and ply:TrainerHasFriend() then
             local friend = ply.TTTTrainerFriend
-            friend.TTTTrainerTarget.TTTIsTrainerFriendTarget = nil
-            friend:ClearProperty("TTTTrainerTarget", {ply, friend})
+            if IsPlayer(friend.TTTTrainerTarget) then
+                friend.TTTTrainerTarget.TTTIsTrainerFriendTarget = nil
+                friend:ClearProperty("TTTTrainerTarget", {ply, friend})
+            end
             friend:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_TRAINER] .. " has been killed and they take you with them")
             friend:Kill()
         end
