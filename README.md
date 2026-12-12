@@ -82,7 +82,6 @@ ttt_amnesiac_swap_enabled                1   // Whether the "Swap positions" eff
 ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" effect is enabled
 ```
 
-
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
 _Suggested by_: ZenLOSER\
 The Trainer is a jester role that can capture a Friend with their Friend Cube and then *encourage* them to battle on the Trainer's behalf. If the Friend wins their battle, the Trainer gets a secondary win for the round. However, if the Friend is killed, so is the Trainer.

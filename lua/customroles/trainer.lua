@@ -200,7 +200,7 @@ if SERVER then
         target:EmitSound(capturesound)
 
         target:Spectate(OBS_MODE_CHASE)
-        target:SpectateEntity(target)
+        target:SpectateEntity(trainer)
         target:DrawViewModel(false)
         target:DrawWorldModel(false)
         if IsValid(target.hat) then
@@ -211,13 +211,15 @@ if SERVER then
 
         playerWeapons[sID64] = {}
 
+        local active = target:GetActiveWeapon()
         for _, v in pairs(target:GetWeapons()) do
             local class = WEPS.GetClass(v)
             TableInsert(playerWeapons[sID64], {
                 class = class,
                 clip1 = v:Clip1(),
                 clip2 = v:Clip2(),
-                PAPUpgrade = v.PAPUpgrade
+                PAPUpgrade = v.PAPUpgrade,
+                active = v == active
             })
             target:StripWeapon(class)
         end
@@ -315,7 +317,7 @@ if SERVER then
         end)
 
         local sID64 = friend:SteamID64()
-
+        local active
         for _, data in ipairs(playerWeapons[sID64]) do
             wep = friend:Give(data.class)
             if not IsValid(wep) then continue end
@@ -328,11 +330,19 @@ if SERVER then
                 wep:SetClip2(data.clip2)
             end
 
+            if data.active then
+                active = data.class
+            end
+
             if TTTPAP and data.PAPUpgrade then
                 TTTPAP:ApplyUpgrade(wep, data.PAPUpgrade)
             end
         end
         playerWeapons[sID64] = nil
+
+        if active then
+            friend:SelectWeapon(active)
+        end
 
         net.Start("TTT_TrainerCaptureEffect")
             net.WriteBool(false)
