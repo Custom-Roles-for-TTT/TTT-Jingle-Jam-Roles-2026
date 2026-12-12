@@ -203,6 +203,7 @@ if SERVER then
         target:SpectateEntity(trainer)
         target:DrawViewModel(false)
         target:DrawWorldModel(false)
+        target:SetNoDraw(true)
         if IsValid(target.hat) then
             target.hat:SetNoDraw(true)
         end
