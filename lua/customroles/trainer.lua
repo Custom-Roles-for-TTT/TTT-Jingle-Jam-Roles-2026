@@ -122,6 +122,8 @@ if SERVER then
             return
         end
 
+        if att:IsRoleAbilityDisabled() then return end
+
         -- Otherwise scale the damage by the convar value
         dmginfo:ScaleDamage(damage_scale:GetFloat())
     end
@@ -568,12 +570,12 @@ if CLIENT then
     local function Trainer_Highlight_Think()
         if not IsLivingPlayer(client) then return end
 
-        if client:IsTrainer() and IsLivingPlayer(client.TTTTrainerFriend) and IsLivingPlayer(client.TTTTrainerFriend.TTTTrainerTarget) then
+        if client:IsTrainer() and IsLivingPlayer(client.TTTTrainerFriend) and IsLivingPlayer(client.TTTTrainerFriend.TTTTrainerTarget) and not client:IsRoleAbilityDisabled() then
             if not vision_enabled then
                 EnableTrainerTargetHighlights()
                 vision_enabled = true
             end
-        elseif client:IsFriend() and IsLivingPlayer(client.TTTTrainerTarget) then
+        elseif client:IsFriend() and IsLivingPlayer(client.TTTTrainerTarget) and not client:IsRoleAbilityDisabled() then
             if not vision_enabled then
                 EnableFriendTargetHighlights()
                 vision_enabled = true
