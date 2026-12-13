@@ -617,13 +617,15 @@ if CLIENT then
         local remaining = ply.TTTTrainerBattleEnd - CurTime()
         if remaining <= 0 then return end
 
+        surface.SetFont("TabLarge")
+        surface.SetTextColor(255, 255, 255, 230)
+
         local text = LANG.GetParamTranslation("trainer_battle_hud", {time = util.SimpleTime(remaining, "%02i:%02i")})
         local _, h = surface.GetTextSize(text)
 
         -- Move this up again for the label we just rendered
         label_top = label_top + 20
 
-        surface.SetTextColor(255, 255, 255, 230)
         surface.SetTextPos(label_left, ScrH() - label_top - h)
         surface.DrawText(text)
 
