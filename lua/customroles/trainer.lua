@@ -136,7 +136,7 @@ if SERVER then
         if ply:IsTrainer() and ply:TrainerHasFriend() then
             local friend = ply.TTTTrainerFriend
             if IsPlayer(friend.TTTTrainerTarget) then
-                friend.TTTTrainerTarget.TTTIsTrainerFriendTarget = nil
+                friend.TTTTrainerTarget:ClearProperty("TTTIsTrainerFriendTarget", {ply, friend})
                 friend:ClearProperty("TTTTrainerTarget", {ply, friend})
             end
             friend:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_TRAINER] .. " has been killed and they take you with them")
@@ -274,6 +274,8 @@ if SERVER then
         if not self:IsActiveTrainer() then return end
         if self:IsRoleAbilityDisabled() then return end
 
+        local friend = self.TTTTrainerFriend
+
         -- SELF
 
         local wep = self:GetWeapon("weapon_trn_friendcube")
@@ -286,11 +288,10 @@ if SERVER then
 
         -- TARGET
 
-        target.TTTIsTrainerFriendTarget = true
+        target:SetProperty("TTTIsTrainerFriendTarget", true, {self, friend})
 
         -- FRIEND
 
-        local friend = self.TTTTrainerFriend
         friend:QueueMessage(MSG_PRINTBOTH, "Your " .. ROLE_STRINGS[ROLE_TRAINER] .. " is sending you to battle " .. target:Nick() .. "!")
         friend:SetProperty("TTTTrainerTarget", target, {self, friend})
 
@@ -383,7 +384,7 @@ if SERVER then
         timer.Remove("TTTTrainerBattleTime_" .. friend:SteamID64())
         DoCapture(self, friend)
         friend:QueueMessage(MSG_PRINTBOTH, "Battle over! Time for a nice rest in your Friend Cube")
-        friend.TTTTrainerTarget.TTTIsTrainerFriendTarget = nil
+        friend.TTTTrainerTarget:ClearProperty("TTTIsTrainerFriendTarget", {self, friend})
         friend:ClearProperty("TTTTrainerTarget", {self, friend})
 
         -- If this was PAP'd, reapply the upgrade, heal the Friend, and give them maximum ammo
@@ -414,10 +415,10 @@ if SERVER then
         for _, v in PlayerIterator() do
             v:ClearProperty("TTTTrainerFriend")
             v:ClearProperty("TTTTrainerTarget")
+            v:ClearProperty("TTTIsTrainerFriendTarget")
             v.TTTTrainer = nil
             v.TTTTrainerKilled = nil
             v.TTTIsTrainerFriend = nil
-            v.TTTIsTrainerFriendTarget = nil
             v.TTTTrainerCredits = nil
             v.TTTTrainerEquipment = nil
             v.TTTTrainerPAPUpgrade = nil
@@ -593,20 +594,45 @@ if CLIENT then
         if not IsLivingPlayer(target) then return end
 
         if ply:IsTrainer() then
-        local friend = client.TTTTrainerFriend
-        if not IsLivingPlayer(friend) then return end
+            local friend = client.TTTTrainerFriend
+            if not IsLivingPlayer(friend) then return end
 
-        local highlighted = target == friend
-        if IsLivingPlayer(friend.TTTTrainerTarget) then
-            highlighted = highlighted or target == friend.TTTTrainerTarget
-        end
+            local highlighted = target == friend
+            if IsLivingPlayer(friend.TTTTrainerTarget) then
+                highlighted = highlighted or target == friend.TTTTrainerTarget
+            end
 
-        return highlighted
+            return highlighted
         elseif ply:IsFriend() then
             return target == ply.TTTTrainerTarget
         end
         return false
     end
+
+    ---------------
+    -- TARGET ID --
+    ---------------
+
+    -- Show skull icon over the target's head
+    local function Trainer_TTTTargetIDPlayerTargetIcon(ply, cli, showJester)
+        if (cli:IsTrainer() or cli:IsFriend()) and ply.TTTIsTrainerFriendTarget and not cli:IsRoleAbilityDisabled() then
+            return "kill", true, ROLE_COLORS_SPRITE[cli:GetRole()], "down"
+        end
+    end
+
+    local function Trainer_TTTTargetIDPlayerText(ent, cli, text, col, secondary_text)
+        if (cli:IsTrainer() or cli:IsFriend()) and IsPlayer(ent) and ent.TTTIsTrainerFriendTarget and not cli:IsRoleAbilityDisabled() then
+            return LANG.GetTranslation("target_current_target"), ROLE_COLORS_RADAR[cli:GetRole()], secondary_text
+        end
+    end
+
+    ROLE.istargetidoverridden = function(ply, target, showJester)
+        if not ply:IsTrainer() and not ply:IsFriend() then return end
+        if not IsPlayer(target) then return end
+        if ply:IsRoleAbilityDisabled() then return end
+
+        ------ icon,  ring, text
+        return false, false, target.TTTIsTrainerFriendTarget
     end
 
     ---------
@@ -796,7 +822,9 @@ if CLIENT then
         ["TTTPlayerAliveClientThink"] = Trainer_Effect_TTTPlayerAliveClientThink,
         ["TTTScoreboardPlayerRole"] = Trainer_TTTScoreboardPlayerRole,
         ["TTTScoringSecondaryWins"] = Trainer_TTTScoringSecondaryWins,
-        ["TTTScoringSummaryRender"] = Trainer_TTTScoringSummaryRender
+        ["TTTScoringSummaryRender"] = Trainer_TTTScoringSummaryRender,
+        ["TTTTargetIDPlayerTargetIcon"] = Trainer_TTTTargetIDPlayerTargetIcon,
+        ["TTTTargetIDPlayerText"] = Trainer_TTTTargetIDPlayerText
     }
 end
 
