@@ -588,9 +588,9 @@ if CLIENT then
     end
 
     ROLE.istargethighlighted = function(ply, target)
-        if not ply:IsTrainer() then return end
         if not IsLivingPlayer(target) then return end
 
+        if ply:IsTrainer() then
         local friend = client.TTTTrainerFriend
         if not IsLivingPlayer(friend) then return end
 
@@ -600,6 +600,11 @@ if CLIENT then
         end
 
         return highlighted
+        elseif ply:IsFriend() then
+            return target == ply.TTTTrainerTarget
+        end
+        return false
+    end
     end
 
     ---------
