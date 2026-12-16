@@ -392,19 +392,6 @@ if SERVER then
     end
 
     local function Ahab_KeyPress(ply, key)
-        if key == IN_ATTACK2 then
-            if IsWorkingAhab(ply) then
-                return
-            elseif ply:IsAhab() then
-                local target = nil
-                for _, t in player.Iterator() do
-                    if t ~= ply then target = t end
-                end
-
-                ActivateAhab(ply, target)
-            end
-        end
-
         if not IsWorkingAhab(ply) then return end
 
         if key == IN_ATTACK then
