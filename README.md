@@ -3,6 +3,34 @@ A pack of [Custom Roles for TTT](https://github.com/Custom-Roles-for-TTT/TTT-Cus
 
 # Roles
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/ahb/tab_ahb.png) Ahab
+_Suggested by_: Turbo Man\
+Ahab is a jester role that, once damaged beyond a given threshold, becomes an indepdent who must hunt down and kill the player that damaged them. Ahab can only use harpoons, which they are given either on a timer or by spending long enough in close proximity to their target.
+
+By default, this role supports the [Traitor Harpoon ("ttt_m9k_harpoon")](https://steamcommunity.com/sharedfiles/filedetails/?id=456189236) and [Jenssons Hwapoon ("weapon_ttt_hwapoon")](https://steamcommunity.com/sharedfiles/filedetails/?id=1625876886) harpoons. You can specify another weapon for Ahab to be given with the `ttt_ahab_harpoon_weaponid <weapon_id_here>` console command.
+\
+\
+**ConVars**
+```cpp
+ttt_ahab_enabled                     0   // Whether or not Ahab should spawn
+ttt_ahab_spawn_weight                1   // The weight assigned to spawning Ahab
+ttt_ahab_min_players                 0   // The minimum number of players required to spawn Ahab
+ttt_ahab_starting_health             100 // The amount of health Ahab starts with
+ttt_ahab_max_health                  100 // The maximum amount of health Ahab can have
+ttt_ahab_initial_harpoon_delay       30  // Delay (seconds) after activating before Ahab gets their first harpoon (immune to all damage during this time)
+ttt_ahab_harpoon_refill_proximity    0   // Whether Ahab gets harpoons by staying near their target instead of a timer after throwing
+ttt_ahab_harpoon_refill_delay        30  // Timer length or time in proximity to target (seconds) before Ahab is given a new harpoon
+ttt_ahab_activation_damage_threshold 50  // Percentage of Ahab's max health at which they will activate
+ttt_ahab_heal_on_activate            1   // Whether to heal Ahab to full health upon activation
+ttt_ahab_prevent_instadeath          1   // Whether to leave an unactivated Ahab on 1 HP instead of dying to one-hit damage
+ttt_ahab_target_suicide_success      1   // Whether Ahab's target killing themselves counts as Ahab succeeding
+ttt_ahab_kill_on_fail                1   // Whether Ahab dies if they fail to kill their target
+ttt_ahab_kill_on_success             1   // Whether Ahab dies upon successfully killing their target
+ttt_ahab_harpoon_refill_radius       10  // Distance (meters) Ahab must be within of their target to get a harpoon
+ttt_ahab_harpoon_weaponid                // Id of the harpoon weapon to give to Ahab
+```
+
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/amn/tab_amn.png) Amnesiac
 _Contributed By_: Nick\
 The Amnesiac is an innocent role that has an unknown randomly generated ability that is slowly revealed over time.

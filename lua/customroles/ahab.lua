@@ -91,16 +91,16 @@ ROLE.convars = {
 }
 
 -- Shared convars
-local ahab_initial_harpoon_delay = CreateConVar("ttt_ahab_initial_harpoon_delay", "30", FCVAR_REPLICATED, "Delay in seconds after activating before Ahab gets their first harpoon (immune to all damage during this time)", 0, 120)
+local ahab_initial_harpoon_delay = CreateConVar("ttt_ahab_initial_harpoon_delay", "30", FCVAR_REPLICATED, "Delay (seconds) after activating before Ahab gets their first harpoon (immune to all damage during this time)", 0, 120)
 local ahab_harpoon_refill_proximity = CreateConVar("ttt_ahab_harpoon_refill_proximity", "0", FCVAR_REPLICATED, "Whether Ahab gets harpoons by staying near their target instead of a timer after throwing", 0, 1)
-local ahab_harpoon_refill_delay = CreateConVar("ttt_ahab_harpoon_refill_delay", "30", FCVAR_REPLICATED, "Seconds required for a new harpoon (either after throwing or near target)", 1, 120)
-local ahab_activation_damage_threshold = CreateConVar("ttt_ahab_activation_damage_threshold", "50", FCVAR_REPLICATED, "Percentage of max health another player must deal to activate Ahab", 1, 100)
+local ahab_harpoon_refill_delay = CreateConVar("ttt_ahab_harpoon_refill_delay", "30", FCVAR_REPLICATED, "Timer length or time in proximity to target (seconds) before Ahab is given a new harpoon", 1, 120)
+local ahab_activation_damage_threshold = CreateConVar("ttt_ahab_activation_damage_threshold", "50", FCVAR_REPLICATED, "Percentage of Ahab's max health at which they will activate", 1, 100)
 local ahab_heal_on_activate = CreateConVar("ttt_ahab_heal_on_activate", "1", FCVAR_REPLICATED, "Whether to heal Ahab to full health upon activation", 0, 1)
-local ahab_prevent_instadeath = CreateConVar("ttt_ahab_prevent_instadeath", "1", FCVAR_REPLICATED, "Whether to leave unactivated Ahab on 1 HP instead of dying to one-hit damage", 0, 1)
+local ahab_prevent_instadeath = CreateConVar("ttt_ahab_prevent_instadeath", "1", FCVAR_REPLICATED, "Whether to leave an unactivated Ahab on 1 HP instead of dying to one-hit damage", 0, 1)
 local ahab_target_suicide_success = CreateConVar("ttt_ahab_target_suicide_success", "1", FCVAR_REPLICATED, "Whether Ahab's target killing themselves counts as Ahab succeeding", 0, 1)
 local ahab_kill_on_fail = CreateConVar("ttt_ahab_kill_on_fail", "1", FCVAR_REPLICATED, "Whether Ahab dies if they fail to kill their target", 0, 1)
 local ahab_kill_on_success = CreateConVar("ttt_ahab_kill_on_success", "1", FCVAR_REPLICATED, "Whether Ahab dies upon successfully killing their target", 0, 1)
-local ahab_harpoon_refill_radius = CreateConVar("ttt_ahab_harpoon_refill_radius", "10", FCVAR_REPLICATED, "Distance (in meters) Ahab must be within of their target to get a harpoon", 1, 500)
+local ahab_harpoon_refill_radius = CreateConVar("ttt_ahab_harpoon_refill_radius", "10", FCVAR_REPLICATED, "Distance (meters) Ahab must be within of their target to get a harpoon", 1, 500)
 local ahab_harpoon_weaponid = CreateConVar("ttt_ahab_harpoon_weaponid", "ttt_m9k_harpoon", FCVAR_REPLICATED, "Id of the harpoon weapon to give to Ahab", 1, 500)
 
 -- Use the first harpoon class that the server actually has
