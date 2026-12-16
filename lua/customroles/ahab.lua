@@ -175,9 +175,15 @@ if SERVER then
 
         if not ply:HasWeapon(class) then
             ply:Give(class)
+            ply:SelectWeapon(class)
         end
 
-        ply:SelectWeapon(class)
+        for _, wep in ipairs(ply:GetWeapons()) do
+            if wep:GetClass() == class then
+                wep.AllowDrop = false
+            end
+        end
+
         ply:SetNWFloat("AhabImmuneUntil", 0)
         ahabProximityTime[ply:SteamID64()] = 0
         SendHarpoonProgress(ply, 0)
@@ -377,6 +383,7 @@ if SERVER then
         end
     end
 
+    -- I'll leave this in as a backup, just in case?
     local function Ahab_PlayerDroppedWeapon(ply, wep)
         timer.Simple(0, function()
             if IsValid(wep) then wep:Remove() end
@@ -683,16 +690,6 @@ if CLIENT then
         LANG.AddToLanguage("english", "win_ahab", "{role} slayed their white whale! Y'arrrr!")
         LANG.AddToLanguage("english", "ev_win_ahab", "The {role} has won the round!")
     end)
-
-    local function Ahab_OnSpawnMenuOpen()
-        local client = LocalPlayer()
-        if not IsValid(client) or not client:IsRoleActive() then return end
-
-        local wep = client:GetActiveWeapon()
-        if IsValid(wep) and wep:GetClass() == harpoonClass then
-            return false
-        end
-    end
 
     ---------------
     -- TARGET ID --
