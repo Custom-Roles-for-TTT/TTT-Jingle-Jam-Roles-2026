@@ -167,6 +167,8 @@ if SERVER then
         net.Send(ply)
     end
 
+    local StartHarpoonRefillTimer
+
     local function GiveAhabHarpoon(ply)
         if not IsWorkingAhab(ply) then return end
 
@@ -176,11 +178,25 @@ if SERVER then
         if not ply:HasWeapon(class) then
             ply:Give(class)
             ply:SelectWeapon(class)
-        end
 
-        for _, wep in ipairs(ply:GetWeapons()) do
-            if wep:GetClass() == class then
-                wep.AllowDrop = false
+            for _, wep in ipairs(ply:GetWeapons()) do
+                if wep:GetClass() == class then
+                    wep.AllowDrop = false
+
+                    local oldPrimaryAttack = wep.PrimaryAttack
+                    wep.PrimaryAttack = function(self, ...)
+                        local owner = self:GetOwner()
+                        oldPrimaryAttack(self, ...)
+
+                        if IsPlayer(owner) and IsWorkingAhab(owner) then
+                            timer.Simple(0, function()
+                                if IsWorkingAhab(owner) and not owner:HasWeapon(class) then
+                                    StartHarpoonRefillTimer(owner)
+                                end
+                            end)
+                        end
+                    end
+                end
             end
         end
 
@@ -202,7 +218,7 @@ if SERVER then
         SendHarpoonProgress(ply, 0)
     end
 
-    local function StartHarpoonRefillTimer(ply, isFirstHarpoon)
+    StartHarpoonRefillTimer = function(ply, isFirstHarpoon)
         if not IsWorkingAhab(ply) then return end
 
         local sid64 = ply:SteamID64()
@@ -391,14 +407,6 @@ if SERVER then
         end)
     end
 
-    local function Ahab_KeyPress(ply, key)
-        if not IsWorkingAhab(ply) then return end
-
-        if key == IN_ATTACK then
-            StartHarpoonRefillTimer(ply)
-        end
-    end
-
     -----------
     -- DEATH --
     -----------
@@ -502,7 +510,6 @@ if SERVER then
 
     ROLE.registeredhooks = {
         ["EntityTakeDamage"] = Ahab_EntityTakeDamage,
-        ["KeyPress"] = Ahab_KeyPress,
         ["PlayerCanPickupWeapon"] = Ahab_PlayerCanPickupWeapon,
         ["PlayerDeath"] = Ahab_PlayerDeath,
         ["PlayerDisconnected"] = Ahab_PlayerDisconnected,
@@ -792,7 +799,6 @@ if CLIENT then
 
     ROLE.registeredhooks = {
         ["HUDPaint"] = Ahab_HUDPaint,
-        ["OnSpawnMenuOpen"] = Ahab_OnSpawnMenuOpen,
         ["Think"] = {
             ["Ahab_InvulnerableEmitter_Think"] = Ahab_InvulnerableEmitter_Think,
             ["Ahab_Radius_Think"] = Ahab_Radius_Think
