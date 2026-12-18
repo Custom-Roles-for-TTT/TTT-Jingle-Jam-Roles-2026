@@ -20,6 +20,7 @@ local changeling_change_time = GetConVar("ttt_changeling_change_time")
 -- ROLE FEATURES --
 -------------------
 
+local client
 local target
 local function Changeling_TTTEquipmentTabs(dsheet, dframe)
     if not client then
