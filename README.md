@@ -82,6 +82,21 @@ ttt_amnesiac_swap_enabled                1   // Whether the "Swap positions" eff
 ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" effect is enabled
 ```
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/clg/tab_clg.png) Changeling
+_Suggested by_: Spaaz\
+The Changeling is a special innocent role can choose a player whose role is unknown and become that role after a short delay. If they die before the delay finishes, however, their role remains unchanged.
+\
+\
+**ConVars**
+```cpp
+ttt_changeling_enabled         0   // Whether or not a Changeling should spawn
+ttt_changeling_spawn_weight    1   // The weight assigned to spawning a Changeling
+ttt_changeling_min_players     0   // The minimum number of players required to spawn a Changeling
+ttt_changeling_starting_health 100 // The amount of health a Changeling starts with
+ttt_changeling_max_health      100 // The maximum amount of health a Changeling can have
+ttt_changeling_change_time     60  // How long (in seconds) before a Changeling changes to their target's role
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
 _Suggested by_: ZenLOSER\
 The Trainer is a jester role that can capture a Friend with their Friend Cube and then *encourage* them to battle on the Trainer's behalf. If the Friend wins their battle, the Trainer gets a secondary win for the round. However, if the Friend is killed, so is the Trainer.
@@ -103,4 +118,4 @@ ttt_trainer_damage_scale    1.5 // The damage scale for a Trainer's Friend when 
 - [GFXSounds.com](https://gfxsounds.com) for:
     - The Trainer's Friend summon and return sounds:
         - [Arcane summoning magic spell](https://gfxsounds.com/sound-effect/arcane-summoning-magic-spell/) by [Mark Shwedow](https://gfxsounds.com/blog/mark-shwedow/)
-- [Linnaeus](https://steamcommunity.com/id/BORDRES) for [Throwable Tungsten Cube](https://steamcommunity.com/sharedfiles/filedetails/?id=3637760560) used by the Trainer's Friend Cube and the Trainers role icon
+- [Linnaeus](https://steamcommunity.com/id/BORDRES) for the [Throwable Tungsten Cube](https://steamcommunity.com/sharedfiles/filedetails/?id=3637760560) used by the Trainer's Friend Cube and the Trainers role icon
