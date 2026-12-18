@@ -103,4 +103,4 @@ ttt_trainer_damage_scale    1.5 // The damage scale for a Trainer's Friend when 
 - [GFXSounds.com](https://gfxsounds.com) for:
     - The Trainer's Friend summon and return sounds:
         - [Arcane summoning magic spell](https://gfxsounds.com/sound-effect/arcane-summoning-magic-spell/) by [Mark Shwedow](https://gfxsounds.com/blog/mark-shwedow/)
-- [Linnaeus](https://steamcommunity.com/id/BORDRES) for [Throwable Tungsten Cube](https://steamcommunity.com/sharedfiles/filedetails/?id=3637760560) used by the Trainer's Friend Cube and the Trainers role icon
+- [Linnaeus](https://steamcommunity.com/id/BORDRES) for the [Throwable Tungsten Cube](https://steamcommunity.com/sharedfiles/filedetails/?id=3637760560) used by the Trainer's Friend Cube and the Trainers role icon
