@@ -1,4 +1,3 @@
-local halo = halo
 local hook = hook
 local math = math
 local net = net
@@ -8,6 +7,7 @@ local timer = timer
 local util = util
 
 local AddHook = hook.Add
+local RemoveHook = hook.Remove
 local PlayerIterator = player.Iterator
 local TableInsert = table.insert
 
@@ -508,6 +508,10 @@ if SERVER then
         end
     end)
 
+    ------------------
+    -- REGISTRATION --
+    ------------------
+
     ROLE.registeredhooks = {
         ["EntityTakeDamage"] = Ahab_EntityTakeDamage,
         ["PlayerCanPickupWeapon"] = Ahab_PlayerCanPickupWeapon,
@@ -520,6 +524,13 @@ if SERVER then
 end
 
 if CLIENT then
+    local draw = draw
+    local halo = halo
+    local render = render
+    local surface = surface
+
+    local HaloAdd = halo.Add
+
     local harpoonThrowTime = 0
     local harpoonRefillDuration = 0
     local proximityProgress = 0
@@ -699,22 +710,63 @@ if CLIENT then
     -- WHITE HALO --
     ----------------
 
-    AddHook("PreDrawHalos", "Ahab_PreDrawHalos", function()
-        local client = LocalPlayer()
-        if not client:IsRoleActive() then return end
+    local client = nil
+    local vision_enabled = false
+
+    local function EnableAhabTargetHighlights(target)
+        AddHook("PreDrawHalos", "Ahab_Highlight_PreDrawHalos", function()
+            HaloAdd({target}, COLOR_WHITE, 1, 1, 1, true, true)
+        end)
+    end
+
+    AddHook("TTTUpdateRoleState", "Ahab_Highlight_TTTUpdateRoleState", function()
+        if not IsPlayer(client) then
+            client = LocalPlayer()
+        end
+
+        -- Disable highlights on role change
+        if vision_enabled then
+            RemoveHook("PreDrawHalos", "Ahab_Highlight_PreDrawHalos")
+            vision_enabled = false
+        end
+    end)
+
+    local function Ahab_Highlight_Think()
+        if not IsPlayer(client) then
+            client = LocalPlayer()
+        end
+        if not IsPlayer(client) then return end
 
         local target = GetAhabTarget(client)
-        if not IsValid(target) then return end
+        if client:IsAhab() and client:Alive() and not client:IsSpec() and client:IsRoleActive() and IsPlayer(target) and target:Alive() and not target:IsSpec() and not client:IsRoleAbilityDisabled() then
+            if not vision_enabled then
+                EnableAhabTargetHighlights(target)
+                vision_enabled = true
+            end
+        else
+            vision_enabled = false
+        end
 
-        halo.Add({target}, COLOR_WHITE, 1, 1, 1, true, true)
-    end)
+        if not vision_enabled then
+            RemoveHook("PreDrawHalos", "Ahab_Highlight_PreDrawHalos")
+        end
+    end
+
+    ROLE.istargethighlighted = function(ply, target)
+        local tgt = GetAhabTarget(ply)
+        if not IsPlayer(tgt) then return end
+        if tgt ~= target then return end
+        if not target:Alive() or target:IsSpec() then return end
+        if not ply:Alive() or ply:IsSpec() then return end
+
+        return ply:IsActiveAhab() and ply:IsRoleActive() and not ply:IsRoleAbilityDisabled()
+    end
 
     -------------------------------
     -- INVULNERABILITY PARTICLES --
     -------------------------------
 
     local function ShouldEmit(ahabPly)
-        local client = LocalPlayer()
         if not IsPlayer(ahabPly) or not IsPlayer(client) or ahabPly == client then return false end
         if not ahabPly:Alive() or ahabPly:IsSpec() then return false end
         if not ahabPly:IsAhab() or not ahabPly:GetNWBool("AhabActive", false) or ahabPly:IsRoleAbilityDisabled() then
@@ -731,8 +783,10 @@ if CLIENT then
     end
 
     local function Ahab_InvulnerableEmitter_Think()
-        local client = LocalPlayer()
-        if not IsValid(client) or not IsPlayer(client) then return end
+        if not IsPlayer(client) then
+            client = LocalPlayer()
+        end
+        if not IsPlayer(client) then return end
 
         for _, v in PlayerIterator() do
             if ShouldEmit(v) then
@@ -797,16 +851,6 @@ if CLIENT then
         SetAhabTeam(independent)
     end)
 
-    ROLE.registeredhooks = {
-        ["HUDPaint"] = Ahab_HUDPaint,
-        ["Think"] = {
-            ["Ahab_InvulnerableEmitter_Think"] = Ahab_InvulnerableEmitter_Think,
-            ["Ahab_Radius_Think"] = Ahab_Radius_Think
-        },
-        ["TTTScoringSecondaryWins"] = Ahab_TTTScoringSecondaryWins,
-        ["TTTTargetIDPlayerTargetIcon"] = Ahab_TTTTargetIDPlayerTargetIcon
-    }
-
     net.Receive("TTT_Ahab_HarpoonThrown", function()
         local delay = net.ReadFloat()
         harpoonThrowTime = CurTime()
@@ -817,6 +861,21 @@ if CLIENT then
     net.Receive("TTT_Ahab_HarpoonProgress", function()
         proximityProgress = net.ReadFloat()
     end)
+
+    ------------------
+    -- REGISTRATION --
+    ------------------
+
+    ROLE.registeredhooks = {
+        ["HUDPaint"] = Ahab_HUDPaint,
+        ["Think"] = {
+            ["Ahab_InvulnerableEmitter_Think"] = Ahab_InvulnerableEmitter_Think,
+            ["Ahab_Radius_Think"] = Ahab_Radius_Think,
+            ["Ahab_Highlight_Think"] = Ahab_Highlight_Think
+        },
+        ["TTTScoringSecondaryWins"] = Ahab_TTTScoringSecondaryWins,
+        ["TTTTargetIDPlayerTargetIcon"] = Ahab_TTTTargetIDPlayerTargetIcon
+    }
 end
 
 RegisterRole(ROLE)
