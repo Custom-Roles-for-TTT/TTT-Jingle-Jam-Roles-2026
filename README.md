@@ -82,6 +82,22 @@ ttt_amnesiac_swap_enabled                1   // Whether the "Swap positions" eff
 ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" effect is enabled
 ```
 
+## ![Jekyll Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/jek/tab_jek.png) Jekyll / ![Hyde Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/hyd/tab_hyd.png) Hyde
+_Suggested by_: BoboMcGraw\
+Dr. Jekyll is a special innocent role who accidentally created their special traitor counterpart, Mr. Hyde when an experiment went wrong. Now Dr. Jekyll and Mr. Hyde constantly fight for control while also trying to provide help to whichever is their current team.
+\
+\
+**ConVars**
+```cpp
+ttt_jekyll_enabled         0   // Whether or not a Trainer should spawn
+ttt_jekyll_spawn_weight    1   // The weight assigned to spawning a Trainer
+ttt_jekyll_min_players     0   // The minimum number of players required to spawn a Trainer
+ttt_jekyll_starting_health 100 // The amount of health a Trainer starts with
+ttt_jekyll_max_health      100 // The maximum amount of health a Trainer can have
+ttt_jekyll_change_time     60  // How long (in seconds) before Jekyll changes to Hyde
+ttt_hyde_change_time       0   // How long (in seconds) before Hyde changes back to Jekyll. 0 = use the value of "ttt_jekyll_change_time"
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
 _Suggested by_: ZenLOSER\
 The Trainer is a jester role that can capture a Friend with their Friend Cube and then *encourage* them to battle on the Trainer's behalf. If the Friend wins their battle, the Trainer gets a secondary win for the round. However, if the Friend is killed, so is the Trainer.

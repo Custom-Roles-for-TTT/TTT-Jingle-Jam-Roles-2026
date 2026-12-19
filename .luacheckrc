@@ -1375,6 +1375,8 @@ globals = {
     "EVENT_TRAINER_CAPTURE",
     "ROLE_AMNESIAC",
     "ROLE_FRIEND",
+    "ROLE_HYDE",
+    "ROLE_JEKYLL",
     "ROLE_TRAINER",
     "WIN_TRAINER"
 }
