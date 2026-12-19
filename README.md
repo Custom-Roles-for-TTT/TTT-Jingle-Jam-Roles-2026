@@ -18,7 +18,6 @@ ttt_agitator_max_health      100 // The maximum amount of health an Agitator can
 ttt_agitator_shoot_cooldown  30  // How long (in seconds) after a player's shooting is triggered before it can be triggered again
 ttt_agitator_shoot_radius    6   // This distance (in meters) the Agitator has to be within to trigger another player to shoot
 ttt_agitator_shoot_time      3   // How long (in seconds) a player should shoot for when triggered
-
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/ahb/tab_ahb.png) Ahab
