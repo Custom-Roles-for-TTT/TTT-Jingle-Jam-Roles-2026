@@ -27,7 +27,7 @@ ttt_ahab_target_suicide_success      1   // Whether Ahab's target killing themse
 ttt_ahab_kill_on_fail                1   // Whether Ahab dies if they fail to kill their target
 ttt_ahab_kill_on_success             1   // Whether Ahab dies upon successfully killing their target
 ttt_ahab_harpoon_refill_radius       10  // Distance (meters) Ahab must be within of their target to get a harpoon
-ttt_ahab_harpoon_weaponid                // Id of the harpoon weapon to give to Ahab
+ttt_ahab_harpoon_weaponid            ""  // Id of the harpoon weapon to give to Ahab
 ```
 
 
