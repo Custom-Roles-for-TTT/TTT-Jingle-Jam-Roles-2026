@@ -2,7 +2,6 @@ AddCSLuaFile()
 
 local hook = hook
 local player = player
-local surface = surface
 local table = table
 local timer = timer
 

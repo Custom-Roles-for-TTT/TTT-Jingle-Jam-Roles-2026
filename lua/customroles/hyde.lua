@@ -2,7 +2,6 @@ AddCSLuaFile()
 
 local hook = hook
 local player = player
-local surface = surface
 local table = table
 local timer = timer
 
@@ -109,6 +108,8 @@ if SERVER then
 end
 
 if CLIENT then
+
+    local surface = surface
 
     ---------
     -- HUD --
