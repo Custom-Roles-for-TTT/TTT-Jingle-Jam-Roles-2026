@@ -356,6 +356,20 @@ if SERVER then
         end
     end
 
+    local function Ahab_ScalePlayerDamage(ply, hitgroup, dmginfo)
+        if GetRoundState() ~= ROUND_ACTIVE then return end
+        if not IsPlayer(ply) then return end
+
+        local att = dmginfo:GetAttacker()
+        if not IsPlayer(att) then return end
+        if ply == att then return end
+        if not att:IsAhab() then return end
+
+        -- Scale Player Damage is not called for harpoons so this is other types of weapons
+        dmginfo:SetDamage(0)
+        dmginfo:ScaleDamage(0)
+    end
+
     ---------------------
     -- HARPOON REFILLS --
     ---------------------
@@ -510,6 +524,7 @@ if SERVER then
         ["PlayerDeath"] = Ahab_PlayerDeath,
         ["PlayerDisconnected"] = Ahab_PlayerDisconnected,
         ["PrepareRound"] = Ahab_PrepareRound,
+        ["ScalePlayerDamage"] = Ahab_ScalePlayerDamage,
         ["Think"] = Ahab_Think
     }
 end
