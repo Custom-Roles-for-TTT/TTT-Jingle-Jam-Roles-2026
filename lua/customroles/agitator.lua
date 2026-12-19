@@ -1,8 +1,12 @@
 AddCSLuaFile()
 
 local hook = hook
+local player = player
+local util = util
+local timer = timer
 
 local AddHook = hook.Add
+local PlayerIterator = player.Iterator
 
 local ROLE = {}
 
@@ -15,7 +19,7 @@ ROLE.nameshort = "agi"
 ROLE.desc = [[You are {role}! {comrades}
 
 You can force another player to fire their
-weapon when you are close enough to them, 
+weapon when you are close enough to them.
 
 Press {menukey} to receive your special equipment!]]
 ROLE.shortdesc = "Can force other players to shoot their weapon"
