@@ -28,6 +28,12 @@ ROLE.team = ROLE_TEAM_TRAITOR
 ROLE.blockspawnconvars = true
 ROLE.blockhealthconvars = true
 
+AddHook("TTTRoleSpawnsArtificially", "Jekyll_TTTRoleSpawnsArtificially", function(role)
+    if role == ROLE_HYDE and util.CanRoleSpawn(ROLE_JEKYLL) then
+        return true
+    end
+end)
+
 ROLE.convars = {
     {
         cvar = "ttt_hyde_change_time",
