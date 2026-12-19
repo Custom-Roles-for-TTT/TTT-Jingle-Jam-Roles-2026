@@ -131,7 +131,7 @@ ROLE.selectionpredicate = function()
 end
 
 local function IsWorkingAhab(ply)
-    return ply:IsActiveAhab() and ply:GetNWBool("AhabActive", false) and not ply:IsRoleAbilityDisabled()
+    return IsPlayer(ply) and ply:IsActiveAhab() and ply:GetNWBool("AhabActive", false) and not ply:IsRoleAbilityDisabled()
 end
 
 local function SetAhabTeam(isIndependent)
