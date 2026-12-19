@@ -47,7 +47,6 @@ ttt_ahab_harpoon_refill_radius       10  // Distance (meters) Ahab must be withi
 ttt_ahab_harpoon_weaponid            ""  // Id of the harpoon weapon to give to Ahab
 ```
 
-
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/amn/tab_amn.png) Amnesiac
 _Contributed By_: Nick\
 The Amnesiac is an innocent role that has an unknown randomly generated ability that is slowly revealed over time.
