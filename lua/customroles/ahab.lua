@@ -399,14 +399,6 @@ if SERVER then
         end
     end
 
-    -- I'll leave this in as a backup, just in case?
-    local function Ahab_PlayerDroppedWeapon(ply, wep)
-        timer.Simple(0, function()
-            if IsValid(wep) then wep:Remove() end
-            StartHarpoonRefillTimer(ply)
-        end)
-    end
-
     -----------
     -- DEATH --
     -----------
@@ -517,7 +509,6 @@ if SERVER then
         ["PlayerCanPickupWeapon"] = Ahab_PlayerCanPickupWeapon,
         ["PlayerDeath"] = Ahab_PlayerDeath,
         ["PlayerDisconnected"] = Ahab_PlayerDisconnected,
-        ["PlayerDroppedWeapon"] = Ahab_PlayerDroppedWeapon,
         ["PrepareRound"] = Ahab_PrepareRound,
         ["Think"] = Ahab_Think
     }
