@@ -10,14 +10,18 @@ The Agitator is a special traitor who can force other places who they are near t
 \
 **ConVars**
 ```cpp
-ttt_agitator_enabled         0   // Whether or not an Agitator should spawn
-ttt_agitator_spawn_weight    1   // The weight assigned to spawning an Agitator
-ttt_agitator_min_players     0   // The minimum number of players required to spawn an Agitator
-ttt_agitator_starting_health 100 // The amount of health an Agitator starts with
-ttt_agitator_max_health      100 // The maximum amount of health an Agitator can have
-ttt_agitator_shoot_cooldown  30  // How long (in seconds) after a player's shooting is triggered before it can be triggered again
-ttt_agitator_shoot_radius    6   // This distance (in meters) the Agitator has to be within to trigger another player to shoot
-ttt_agitator_shoot_time      3   // How long (in seconds) a player should shoot for when triggered
+ttt_agitator_enabled             0   // Whether or not an Agitator should spawn
+ttt_agitator_spawn_weight        1   // The weight assigned to spawning an Agitator
+ttt_agitator_min_players         0   // The minimum number of players required to spawn an Agitator
+ttt_agitator_starting_health     100 // The amount of health an Agitator starts with
+ttt_agitator_max_health          100 // The maximum amount of health an Agitator can have
+ttt_agitator_shoot_cooldown      30  // How long (in seconds) after a player's shooting is triggered before it can be triggered again
+ttt_agitator_shoot_radius        6   // This distance (in meters) the Agitator has to be within to trigger another player to shoot
+ttt_agitator_shoot_time          3   // How long (in seconds) a player should shoot for when triggered
+ttt_agitator_credits_starting    2   // The number of credits a Agitator should start with
+ttt_agitator_shop_sync           0   // Whether Agitators should have all weapons that vanilla Traitors have in their weapon shop
+ttt_agitator_shop_random_percent 0   // The percent chance that a weapon in the shop will not be shown for the Agitator
+ttt_agitator_shop_random_enabled 0   // Whether shop randomization should run for the Agitator
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/ahb/tab_ahb.png) Ahab
