@@ -115,7 +115,10 @@ if SERVER then
 
         -- We've done this for long enough, mark the player as tagged, then unragdoll them
         if (target.TTTCryptozoologistTagStart + cryptozoologist_tag_time:GetInt()) <= CurTime() then
-            target:SetProperty("TTTCryptozoologistTagged", true, ply)
+            if not ply:IsRoleAbilityDisabled() then
+                target:SetProperty("TTTCryptozoologistTagged", true, ply)
+            end
+            target:ClearProperty("TTTCryptozoologistTagStart", ply)
             target:UnRagdoll()
         end
     end
