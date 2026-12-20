@@ -89,13 +89,17 @@ Dr. Jekyll is a special innocent role who accidentally created their special tra
 \
 **ConVars**
 ```cpp
-ttt_jekyll_enabled         0   // Whether or not a Trainer should spawn
-ttt_jekyll_spawn_weight    1   // The weight assigned to spawning a Trainer
-ttt_jekyll_min_players     0   // The minimum number of players required to spawn a Trainer
-ttt_jekyll_starting_health 100 // The amount of health a Trainer starts with
-ttt_jekyll_max_health      100 // The maximum amount of health a Trainer can have
-ttt_jekyll_change_time     60  // How long (in seconds) before Jekyll changes to Hyde
-ttt_hyde_change_time       0   // How long (in seconds) before Hyde changes back to Jekyll. 0 = use the value of "ttt_jekyll_change_time"
+ttt_jekyll_enabled           0   // Whether or not Dr. Jekyll should spawn
+ttt_jekyll_spawn_weight      1   // The weight assigned to spawning Dr. Jekyll
+ttt_jekyll_min_players       0   // The minimum number of players required to spawn Dr. Jekyll
+ttt_jekyll_starting_health   100 // The amount of health Dr. Jekyll starts with
+ttt_jekyll_max_health        100 // The maximum amount of health Dr. Jekyll can have
+ttt_jekyll_credits_starting  2   // The number of credits Dr. Jekyll (and therefore Mr. Hyde) should start with
+ttt_jekyll_change_time       60  // How long (in seconds) before Dr. Jekyll changes to Mr. Hyde
+ttt_hyde_change_time         0   // How long (in seconds) before Mr. Hyde changes back to Dr. Jekyll. 0 = use the value of "ttt_jekyll_change_time"
+ttt_hyde_shop_sync           0   // Whether Mr. Hyde should have all weapons that vanilla Traitors have in their weapon shop
+ttt_hyde_shop_random_percent 0   // The percent chance that a weapon in the shop will not be shown for Mr. Hyde
+ttt_hyde_shop_random_enabled 0   // Whether shop randomization should run for Mr. Hyde
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer

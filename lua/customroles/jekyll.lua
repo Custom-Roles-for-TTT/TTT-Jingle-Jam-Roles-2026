@@ -30,6 +30,11 @@ ROLE.convars = {
         cvar = "ttt_jekyll_change_time",
         type = ROLE_CONVAR_TYPE_NUM,
         decimal = 0
+    },
+    {
+        cvar = "ttt_jekyll_credits_starting",
+        type = ROLE_CONVAR_TYPE_NUM,
+        decimal = 0
     }
 }
 
@@ -44,6 +49,8 @@ ROLE.translations = {
 -------------
 
 local jekyll_change_time = CreateConVar("ttt_jekyll_change_time", "60", FCVAR_REPLICATED, "How long (in seconds) before Jekyll changes to Hyde", 1, 180)
+-- Create this so Mr. Hyde has credits when the switch happens
+CreateConVar("ttt_jekyll_credits_starting", "2", FCVAR_REPLICATED)
 
 if SERVER then
 
