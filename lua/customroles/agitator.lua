@@ -67,6 +67,10 @@ end
 
 if SERVER then
 
+    -------------------
+    -- ROLE FEATURES --
+    -------------------
+
     local function Agitator_KeyPress(ply, key)
         if not IsPlayer(ply) then return end
         if key ~= IN_USE then return end
