@@ -110,6 +110,21 @@ ttt_amnesiac_swap_enabled                1   // Whether the "Swap positions" eff
 ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" effect is enabled
 ```
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/cyz/tab_cyz.png) Cryptozoologist
+_Suggested by_: .lanka\
+The Cryptozoologist is an independent role that can use their Tranquilizer Dart Gun to temporarily knock other players unconscious. Once they are unconscious, the Cryptozoologist then tags the player for further research. If they tag all other players (or their corpses) before the round ends, they win!
+\
+\
+**ConVars**
+```cpp
+ttt_cryptozoologist_enabled         0   // Whether or not a Cryptozoologist should spawn
+ttt_cryptozoologist_spawn_weight    1   // The weight assigned to spawning a Cryptozoologist
+ttt_cryptozoologist_min_players     0   // The minimum number of players required to spawn a Cryptozoologist
+ttt_cryptozoologist_starting_health 100 // The amount of health a Cryptozoologist starts with
+ttt_cryptozoologist_max_health      100 // The maximum amount of health a Cryptozoologist can have
+ttt_cryptozoologist_tag_time        3   // How long (in seconds) the Cryptozoologist needs to concentrate to tag a player
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
 _Suggested by_: ZenLOSER\
 The Trainer is a jester role that can capture a Friend with their Friend Cube and then *encourage* them to battle on the Trainer's behalf. If the Friend wins their battle, the Trainer gets a secondary win for the round. However, if the Friend is killed, so is the Trainer.
