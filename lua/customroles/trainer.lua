@@ -631,7 +631,7 @@ if CLIENT then
         if not IsPlayer(target) then return end
         if ply:IsRoleAbilityDisabled() then return end
 
-        ------ icon,  ring, text
+        ------ icon,  ring,  text
         return false, false, target.TTTIsTrainerFriendTarget
     end
 
