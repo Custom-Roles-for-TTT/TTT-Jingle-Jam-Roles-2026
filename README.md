@@ -117,12 +117,14 @@ The Cryptozoologist is an independent role that can use their Tranquilizer Dart 
 \
 **ConVars**
 ```cpp
-ttt_cryptozoologist_enabled         0   // Whether or not a Cryptozoologist should spawn
-ttt_cryptozoologist_spawn_weight    1   // The weight assigned to spawning a Cryptozoologist
-ttt_cryptozoologist_min_players     0   // The minimum number of players required to spawn a Cryptozoologist
-ttt_cryptozoologist_starting_health 100 // The amount of health a Cryptozoologist starts with
-ttt_cryptozoologist_max_health      100 // The maximum amount of health a Cryptozoologist can have
-ttt_cryptozoologist_tag_time        3   // How long (in seconds) the Cryptozoologist needs to concentrate to tag a player
+ttt_cryptozoologist_enabled           0   // Whether or not a Cryptozoologist should spawn
+ttt_cryptozoologist_spawn_weight      1   // The weight assigned to spawning a Cryptozoologist
+ttt_cryptozoologist_min_players       0   // The minimum number of players required to spawn a Cryptozoologist
+ttt_cryptozoologist_starting_health   100 // The amount of health a Cryptozoologist starts with
+ttt_cryptozoologist_max_health        100 // The maximum amount of health a Cryptozoologist can have
+ttt_cryptozoologist_tag_time          3   // How long (in seconds) the Cryptozoologist needs to concentrate to tag a player
+ttt_cryptozoologist_can_see_jesters   0   // Whether jesters are revealed (via head icons, color/icon on the scoreboard, etc.) to Cryptozoologists
+ttt_cryptozoologist_update_scoreboard 0   // Whether Cryptozoologists show dead players as missing in action
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
