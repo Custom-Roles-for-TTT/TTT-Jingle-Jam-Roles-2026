@@ -117,6 +117,10 @@ end
 
 if CLIENT then
 
+    ---------------
+    -- TARGET ID --
+    ---------------
+
     local function Agitator_TTTTargetIDPlayerText(ent, cli, text, col)
         if not IsPlayer(ent) then return end
         if not IsPlayer(cli) then return end
