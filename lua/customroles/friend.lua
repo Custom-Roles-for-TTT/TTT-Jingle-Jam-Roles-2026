@@ -39,7 +39,7 @@ if CLIENT then
         local T = LANG.GetTranslation
         local roleColor = GetRoleTeamColor(ROLE_TEAM_INDEPENDENT)
 
-        local html = "The " .. ROLE_STRINGS[ROLE_TRAINER] .. " is an <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>" .. T("independent") .. " role</span> who was captured by a " .. ROLE_STRINGS[ROLE_TRAINER] .. "."
+        local html = "The " .. ROLE_STRINGS[ROLE_FRIEND] .. " is an <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>" .. T("independent") .. " role</span> who was captured by a " .. ROLE_STRINGS[ROLE_TRAINER] .. "."
 
         html = html .. "<span style='display: block; margin-top: 10px;'>During a battle, the " .. ROLE_STRINGS[ROLE_FRIEND] .. " <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>can only damage the target</span>.</span>"
         html = html .. "<span style='display: block; margin-top: 10px;'>If the " .. ROLE_STRINGS[ROLE_FRIEND] .. " <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>wins the battle</span>, they and the " .. ROLE_STRINGS[ROLE_TRAINER] .. " get a secondary round win.</span>"
