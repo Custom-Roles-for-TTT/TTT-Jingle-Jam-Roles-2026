@@ -171,6 +171,8 @@ if CLIENT then
         local target = player.GetBySteamID64(targetSid64)
         if not IsPlayer(target) then return end
 
+        if not target.TTTCryptozoologistTagStart then return end
+
         local total = cryptozoologist_tag_time:GetInt()
         local remaining = total - MathMax(0, CurTime() - target.TTTCryptozoologistTagStart)
         if remaining <= 0 then return end
