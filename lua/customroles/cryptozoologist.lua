@@ -255,6 +255,28 @@ if CLIENT then
         TableInsert(secondary_wins, ROLE_CRYPTOZOOLOGIST)
     end
 
+    ----------------
+    -- SCOREBOARD --
+    ----------------
+
+    -- Show "TAGGED" label on the players who have been tagged
+    local function Cryptozoologist_TTTScoreboardPlayerName(ply, cli, text)
+        if GetRoundState() < ROUND_ACTIVE then return end
+        if not cli:IsCryptozoologist() then return end
+        if not ply.TTTCryptozoologistTagged then return end
+
+        return text .. " (" .. LANG.GetTranslation("cryptozoologist_tagged") .. ")"
+    end
+
+    ROLE.isscoreboardinfooverridden = function(ply, target)
+        if not ply:IsCryptozoologist() then return end
+        if not IsPlayer(target) then return end
+        if not target.TTTCryptozoologistTagged then return end
+
+        ------ name, role
+        return true, false
+    end
+
     --------------
     -- TUTORIAL --
     --------------
@@ -284,6 +306,7 @@ if CLIENT then
     ROLE.registeredhooks = {
         ["HUDPaint"] = Cryptozoologist_HUDPaint,
         ["OnEntityCreated"] = Cryptozoologist_OnEntityCreated,
+        ["TTTScoreboardPlayerName"] = Cryptozoologist_TTTScoreboardPlayerName,
         ["TTTScoringSecondaryWins"] = Cryptozoologist_TTTScoringSecondaryWins,
         ["TTTTargetIDPlayerText"] = Cryptozoologist_TTTTargetIDPlayerText
     }
