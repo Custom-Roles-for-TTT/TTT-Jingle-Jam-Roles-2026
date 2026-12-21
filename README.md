@@ -30,7 +30,6 @@ ttt_ahab_harpoon_refill_radius       10  // Distance (meters) Ahab must be withi
 ttt_ahab_harpoon_weaponid            ""  // Id of the harpoon weapon to give to Ahab
 ```
 
-
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/amn/tab_amn.png) Amnesiac
 _Contributed By_: Nick\
 The Amnesiac is an innocent role that has an unknown randomly generated ability that is slowly revealed over time.
@@ -110,6 +109,35 @@ ttt_amnesiac_swap_enabled                1   // Whether the "Swap positions" eff
 ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" effect is enabled
 ```
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/dnr/tab_dnr.png) Detonator
+_Suggested_ By_: Sparth\
+The Detonator is an special traitor role that has the ability to plant bombs on other players. Once all players have a bomb planted on them, the Detonator can sacrifice themselves to blow up all the planted bombs.
+\
+\
+**ConVars**
+```cpp
+ttt_detonator_enabled                     0   // Whether or not an Detonator should spawn
+ttt_detonator_spawn_weight                1   // The weight assigned to spawning an Detonator
+ttt_detonator_min_players                 0   // The minimum number of players required to spawn an Detonator
+ttt_detonator_starting_health             100 // The amount of health an Detonator starts with
+ttt_detonator_max_health                  100 // The maximum amount of health an Detonator can have
+ttt_detectives_search_only_detonatorplant 0   // Whether only detectives can see information about whether a corpse had a bomb planted on it by a Detonator and when. Once a detective searches a body, this information will be available to all players. Ignored when "ttt_detectives_search_only" is enabled.
+ttt_detonator_beep_delay                  5   // How often (in seconds) someone who has a bomb planted on them should beep
+ttt_detonator_detonate_on_death           0   // Whether to allow the Detonator to enable automatic triggering of their detonator on death
+ttt_detonator_detonate_on_death_notify    1   // Whether to notify other players that the Detonator's detonator is going to be triggered
+ttt_detonator_detonate_on_death_timer     0   // How long after the Detonator's death to trigger their detonator. Set to 0 to trigger instantly
+ttt_detonator_early_detonate              0   // Whether to allow the Detonator to use their detonator without planting a bomb on everyone first
+ttt_detonator_plant_cooldown              3   // The amount of time (in seconds) the Detonator's bomb planting goes on cooldown for after they lose their target
+ttt_detonator_plant_corpses               1   // Whether the Detonator can plant bombs on corpses of dead players
+ttt_detonator_plant_distance              250 // The maximum distance away the bomb planting target can be
+ttt_detonator_plant_float_time            3   // The amount of time (in seconds) it takes for the Detonator to lose their target after getting out of range
+ttt_detonator_plant_notify_delay_max      30  // The maximum delay before a player is notified they've had a bomb planted on them
+ttt_detonator_plant_notify_delay_min      10  // The minimum delay before a player is notified they've had a bomb planted on them
+ttt_detonator_plant_require_los           1   // Whether the Detonator requires line of sight with their target in order to plant a bomb on them
+ttt_detonator_plant_time                  8   // The amount of time (in seconds) the Detonator takes to plant a bomb on someone
+
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
 _Suggested by_: ZenLOSER\
 The Trainer is a jester role that can capture a Friend with their Friend Cube and then *encourage* them to battle on the Trainer's behalf. If the Friend wins their battle, the Trainer gets a secondary win for the round. However, if the Friend is killed, so is the Trainer.
@@ -128,6 +156,7 @@ ttt_trainer_damage_scale    1.5 // The damage scale for a Trainer's Friend when 
 
 # Special Thanks
 - [Game icons](https://game-icons.net/) for most of the role icons
+- [Fahrul Saputra](https://www.flaticon.com/authors/fahrul-saputra) for the [Detonator](https://www.flaticon.com/free-icon/detonator_12565083) icon used by the Detonator's body search icon
 - [GFXSounds.com](https://gfxsounds.com) for:
     - The Trainer's Friend summon and return sounds:
         - [Arcane summoning magic spell](https://gfxsounds.com/sound-effect/arcane-summoning-magic-spell/) by [Mark Shwedow](https://gfxsounds.com/blog/mark-shwedow/)
