@@ -70,14 +70,16 @@ function SWEP:PrimaryAttack()
         if owner:IsRoleAbilityDisabled() then return end
 
         local victim = tr.Entity
-        if IsRagdoll(victim) and IsPlayer(victim.ragdolled_ply) then
-            victim = victim.ragdolled_ply
+        if IsRagdoll(victim) then
+            victim = victim.ragdolled_ply or CORPSE.GetPlayer(victim)
         end
 
-        if victim:IsRagdolled() then
-            owner:QueueMessage(MSG_PRINTBOTH, victim:Nick() .. " is already ready to be tagged!")
-        elseif victim.TTTCryptozoologistTagged then
+        if victim.TTTCryptozoologistTagged then
             owner:QueueMessage(MSG_PRINTBOTH, victim:Nick() .. " has already been tagged!")
+        elseif self.PAPUpgrade then
+            victim:SetProperty("TTTCryptozoologistTagged", true, owner)
+        elseif victim:IsRagdolled() then
+            owner:QueueMessage(MSG_PRINTBOTH, victim:Nick() .. " is already ready to be tagged!")
         else
             victim:Ragdoll(nil, true)
             -- Mark the ragdoll as "found" so their name shows instead of showing as a corpse
