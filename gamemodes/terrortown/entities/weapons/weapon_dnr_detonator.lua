@@ -169,13 +169,27 @@ function SWEP:Trigger(owner, notify)
         end
 
         if pos ~= nil then
-            local explode = ents.Create("env_explosion")
+            local explode
+            if self.PAPUpgrade then
+                explode = ents.Create("ttt_rmgrenade_proj")
+            end
+
+            if not IsValid(explode) then
+                explode = ents.Create("env_explosion")
+            end
+
             explode:SetPos(pos)
             explode:SetOwner(owner)
             explode:Spawn()
-            explode:SetKeyValue("iMagnitude", "230")
-            explode:Fire("Explode", 0, 0)
-            explode:EmitSound("ambient/explosions/explode_4.wav", 400, 400)
+
+            if explode:GetClass() == "env_explosion" then
+                explode:SetKeyValue("iMagnitude", "230")
+                explode:Fire("Explode", 0, 0)
+                explode:EmitSound("ambient/explosions/explode_4.wav", 400, 400)
+            else
+                explode:SetThrower(owner)
+                explode:SetDetonateExact()
+            end
         end
 
         if notify and p ~= owner then
