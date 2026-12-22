@@ -153,7 +153,7 @@ function SWEP:Trigger(owner, notify)
     local detonateCount = 0
     for _, p in PlayerIterator() do
         -- Explode the detonator and all players with bombs
-        if not p:IsDetonator() and p:GetNWInt("TTTDetonatorPlantStage", DETONATOR_UNPLANTED) ~= DETONATOR_PLANTED then continue end
+        if p ~= owner and p:GetNWInt("TTTDetonatorPlantStage", DETONATOR_UNPLANTED) ~= DETONATOR_PLANTED then continue end
 
         detonateCount = detonateCount + 1
 
@@ -178,7 +178,7 @@ function SWEP:Trigger(owner, notify)
             explode:EmitSound("ambient/explosions/explode_4.wav", 400, 400)
         end
 
-        if notify then
+        if notify and p ~= owner then
             p:QueueMessage(MSG_PRINTBOTH, "You have been detonated by the " .. ROLE_STRINGS[ROLE_DETONATOR] .. "!")
         end
 
