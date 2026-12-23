@@ -139,7 +139,6 @@ end)
 ------------------
 
 local hooks = {
-    ["TTTHUDInfoPaint"] = Feuders_TTTHUDInfoPaint,
     ["TTTScoreboardPlayerRole"] = Feuders_TTTScoreboardPlayerRole,
     ["TTTTargetIDPlayerRing"] = Feuders_TTTTargetIDPlayerRing,
     ["TTTTargetIDPlayerRoleIcon"] = Feuders_TTTTargetIDPlayerRoleIcon,

@@ -349,7 +349,7 @@ local function Feuder_TTTRandomatCanEventRun(event)
 
     for _, ply in PlayerIterator() do
         if ply:IsFeuder() then
-            return false, "There is " .. ROLE_STRINGS_EXT[p:GetRole()] .. " in the round and this event " .. blockedEvents[event.Id]
+            return false, "There is " .. ROLE_STRINGS_EXT[ply:GetRole()] .. " in the round and this event " .. blockedEvents[event.Id]
         end
     end
 end
