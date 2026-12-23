@@ -30,7 +30,6 @@ ttt_ahab_harpoon_refill_radius       10  // Distance (meters) Ahab must be withi
 ttt_ahab_harpoon_weaponid            ""  // Id of the harpoon weapon to give to Ahab
 ```
 
-
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/amn/tab_amn.png) Amnesiac
 _Contributed By_: Nick\
 The Amnesiac is an innocent role that has an unknown randomly generated ability that is slowly revealed over time.
@@ -108,6 +107,21 @@ ttt_amnesiac_slow_enabled                1   // Whether the "Speed debuff (Insta
 ttt_amnesiac_slowing_enabled             1   // Whether the "Speed debuff (Ongoing)" effect is enabled
 ttt_amnesiac_swap_enabled                1   // Whether the "Swap positions" effect is enabled
 ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" effect is enabled
+```
+
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/hfd/tab_hfd.png) Feuders (Hatfield / McCoy)
+_Suggested By_: Corvatile\
+The Feuders are independent roles that are stuck in the middle of a generational feud. The each want the other to die, but can't seem to do it themselves. When a player kills their feud rival, they join the team of that player and can give out weapons from their stash.
+```cpp
+ttt_feuders_enabled          0   // Whether or not the Feuders should spawn
+ttt_feuders_spawn_chance     0.1 // The chance that the feuders will spawn
+ttt_feuders_min_players      0   // The minimum number of players required to spawn the Feuders
+ttt_feuders_limited_loot     0   // Whether players can only open a single Feuder crate per round
+ttt_feuder_set_crate_owner   0   // Whether crates given by the feuder should be owned by them for the purposes of roles that react to the original weapon buyer (e.g the beggar)
+ttt_hatfield_starting_health 100 // The amount of health a Hatfield starts with
+ttt_hatfield_max_health      100 // The maximum amount of health a Hatfield can have
+ttt_mccoy_starting_health    100 // The amount of health a McCoy starts with
+ttt_mccoy_max_health         100 // The maximum amount of health a McCoy can have
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
