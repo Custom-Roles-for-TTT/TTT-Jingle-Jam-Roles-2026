@@ -1386,6 +1386,7 @@ globals = {
     "ROLE_DETONATOR",
     "ROLE_FRIEND",
     "ROLE_HATFIELD",
+    "ROLE_MILKMAN",
     "ROLE_MCCOY",
     "ROLE_TRAINER",
     "WIN_TRAINER",

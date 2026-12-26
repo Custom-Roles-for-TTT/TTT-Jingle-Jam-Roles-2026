@@ -32,7 +32,7 @@ ttt_ahab_harpoon_weaponid            ""  // Id of the harpoon weapon to give to 
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/amn/tab_amn.png) Amnesiac
 _Contributed By_: Nick\
-The Amnesiac is an innocent role that has an unknown randomly generated ability that is slowly revealed over time.
+The Amnesiac is a special innocent role that has an unknown randomly generated ability that is slowly revealed over time.
 \
 \
 **ConVars**
@@ -153,6 +153,24 @@ ttt_hatfield_starting_health 100 // The amount of health a Hatfield starts with
 ttt_hatfield_max_health      100 // The maximum amount of health a Hatfield can have
 ttt_mccoy_starting_health    100 // The amount of health a McCoy starts with
 ttt_mccoy_max_health         100 // The maximum amount of health a McCoy can have
+```
+
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/mil/tab_mil.png) Milkman
+_Suggested by_: MarioXHK\
+The Milkman is a special detective role that only has a tenuous link to the innocent team. When times are tough and they see that loss is inevitable, they will automatically jump teams and become a special traitor instead.
+\
+\
+**ConVars**
+```cpp
+ttt_milkman_enabled             0   // Whether or not a Milkman should spawn
+ttt_milkman_spawn_weight        1   // The weight assigned to spawning a Milkman
+ttt_milkman_min_players         0   // The minimum number of players required to spawn a Milkman
+ttt_milkman_starting_health     100 // The amount of health a Milkman starts with
+ttt_milkman_max_health          100 // The maximum amount of health a Milkman can have
+ttt_milkman_credits_starting    1   // The number of credits a Milkman should start with
+ttt_milkman_shop_sync           0   // Whether Milkmen should have all weapons that vanilla Detectives have in their weapon shop
+ttt_milkman_shop_random_percent 0   // The percent chance that a weapon in the shop will not be shown for the Milkman
+ttt_milkman_shop_random_enabled 0   // Whether shop randomization should run for the Milkman
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
