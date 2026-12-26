@@ -1388,6 +1388,8 @@ globals = {
     "ROLE_DETONATOR",
     "ROLE_FRIEND",
     "ROLE_HATFIELD",
+    "ROLE_HYDE",
+    "ROLE_JEKYLL",
     "ROLE_MILKMAN",
     "ROLE_MCCOY",
     "ROLE_TRAINER",

@@ -646,7 +646,7 @@ if CLIENT then
         surface.SetFont("TabLarge")
         surface.SetTextColor(255, 255, 255, 230)
 
-        local text = LANG.GetParamTranslation("trainer_battle_hud", {time = util.SimpleTime(remaining, "%02i:%02i")})
+        local text = LANG.GetParamTranslation("trainer_battle_hud", { time = util.SimpleTime(remaining, "%02i:%02i") })
         local _, h = surface.GetTextSize(text)
 
         -- Move this up again for the label we just rendered

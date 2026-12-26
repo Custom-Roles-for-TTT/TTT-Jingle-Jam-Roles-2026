@@ -191,6 +191,26 @@ ttt_mccoy_starting_health    100 // The amount of health a McCoy starts with
 ttt_mccoy_max_health         100 // The maximum amount of health a McCoy can have
 ```
 
+## ![Jekyll Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/jek/tab_jek.png) Jekyll / ![Hyde Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/hyd/tab_hyd.png) Hyde
+_Suggested by_: BoboMcGraw\
+Dr. Jekyll is a special innocent role who accidentally created their special traitor counterpart, Mr. Hyde when an experiment went wrong. Now Dr. Jekyll and Mr. Hyde constantly fight for control while also trying to provide help to whichever is their current team.
+\
+\
+**ConVars**
+```cpp
+ttt_jekyll_enabled           0   // Whether or not Dr. Jekyll should spawn
+ttt_jekyll_spawn_weight      1   // The weight assigned to spawning Dr. Jekyll
+ttt_jekyll_min_players       0   // The minimum number of players required to spawn Dr. Jekyll
+ttt_jekyll_starting_health   100 // The amount of health Dr. Jekyll starts with
+ttt_jekyll_max_health        100 // The maximum amount of health Dr. Jekyll can have
+ttt_jekyll_credits_starting  2   // The number of credits Dr. Jekyll (and therefore Mr. Hyde) should start with
+ttt_jekyll_change_time       60  // How long (in seconds) before Dr. Jekyll changes to Mr. Hyde
+ttt_hyde_change_time         0   // How long (in seconds) before Mr. Hyde changes back to Dr. Jekyll. 0 = use the value of "ttt_jekyll_change_time"
+ttt_hyde_shop_sync           0   // Whether Mr. Hyde should have all weapons that vanilla Traitors have in their weapon shop
+ttt_hyde_shop_random_percent 0   // The percent chance that a weapon in the shop will not be shown for Mr. Hyde
+ttt_hyde_shop_random_enabled 0   // Whether shop randomization should run for Mr. Hyde
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/mil/tab_mil.png) Milkman
 _Suggested by_: MarioXHK\
 The Milkman is a special detective role that only has a tenuous link to the innocent team. When times are tough and they see that loss is inevitable, they will automatically jump teams and become a special traitor instead.
