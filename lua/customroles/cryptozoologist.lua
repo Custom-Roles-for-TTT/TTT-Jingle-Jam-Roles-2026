@@ -119,7 +119,26 @@ if SERVER then
                 target:SetProperty("TTTCryptozoologistTagged", true, ply)
             end
             target:ClearProperty("TTTCryptozoologistTagStart", ply)
+            target.TTTCryptozoologistRagdolled = nil
             target:UnRagdoll()
+        end
+    end
+
+    -- If the cryptozoologist is killed, unragdoll anybody they left lying around
+    local function Cryptozoologist_DoPlayerDeath(ply, attacker, dmginfo)
+        if GetRoundState() ~= ROUND_ACTIVE then return end
+        if not IsPlayer(ply) then return end
+
+        -- Clear the ragdoll tracker state on death too
+        ply.TTTCryptozoologistRagdolled = nil
+
+        if not ply:IsCryptozoologist() then return end
+
+        for _, v in PlayerIterator() do
+            if not IsPlayer(v) then continue end
+            if not v.TTTCryptozoologistRagdolled then continue end
+            v.TTTCryptozoologistRagdolled = nil
+            v:UnRagdoll()
         end
     end
 
@@ -132,6 +151,7 @@ if SERVER then
             v:ClearProperty("TTTCryptozoologistTagStart")
             v:ClearProperty("TTTCryptozoologistTagged")
             v:ClearProperty("TTTCryptozoologistTarget", v)
+            v.TTTCryptozoologistRagdolled = nil
         end
     end)
 
@@ -140,6 +160,7 @@ if SERVER then
     ------------------
 
     ROLE.registeredhooks = {
+        ["DoPlayerDeath"] = Cryptozoologist_DoPlayerDeath,
         ["KeyPress"] = Cryptozoologist_KeyPress,
         ["KeyRelease"] = Cryptozoologist_KeyRelease,
         ["TTTPlayerAliveThink"] = Cryptozoologist_TTTPlayerAliveThink

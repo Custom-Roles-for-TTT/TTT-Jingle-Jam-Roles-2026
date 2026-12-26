@@ -81,6 +81,7 @@ function SWEP:PrimaryAttack()
         elseif victim:IsRagdolled() then
             owner:QueueMessage(MSG_PRINTBOTH, victim:Nick() .. " is already ready to be tagged!")
         else
+            victim.TTTCryptozoologistRagdolled = true
             victim:Ragdoll(nil, true)
             -- Mark the ragdoll as "found" so their name shows instead of showing as a corpse
             CORPSE.SetFound(victim.ragdoll_ent, true)
