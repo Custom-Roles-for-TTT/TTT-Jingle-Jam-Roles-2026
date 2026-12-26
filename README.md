@@ -26,7 +26,7 @@ ttt_agitator_shop_random_enabled 0   // Whether shop randomization should run fo
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/ahb/tab_ahb.png) Ahab
 _Suggested by_: Turbo Man\
-Ahab is a jester role that, once damaged beyond a given threshold, becomes an indepdent who must hunt down and kill the player that damaged them. Ahab can only use harpoons, which they are given either on a timer or by spending long enough in close proximity to their target.
+Ahab is a jester role that, once damaged beyond a given threshold, becomes an independent who must hunt down and kill the player that damaged them. Ahab can only use harpoons, which they are given either on a timer or by spending long enough in close proximity to their target.
 
 By default, this role supports the [Traitor Harpoon ("ttt_m9k_harpoon")](https://steamcommunity.com/sharedfiles/filedetails/?id=456189236) and [Jenssons Hwapoon ("weapon_ttt_hwapoon")](https://steamcommunity.com/sharedfiles/filedetails/?id=1625876886) harpoons. You can specify another weapon for Ahab to be given with the `ttt_ahab_harpoon_weaponid <weapon_id_here>` console command.
 \
