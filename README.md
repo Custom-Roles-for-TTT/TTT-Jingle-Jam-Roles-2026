@@ -112,6 +112,9 @@ ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" eff
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/hfd/tab_hfd.png) Feuders (Hatfield / McCoy)
 _Suggested By_: Corvatile\
 The Feuders are independent roles that are stuck in the middle of a generational feud. The each want the other to die, but can't seem to do it themselves. When a player kills their feud rival, they join the team of that player and can give out weapons from their stash.
+\
+\
+**ConVars**
 ```cpp
 ttt_feuders_enabled          0   // Whether or not the Feuders should spawn
 ttt_feuders_spawn_chance     0.1 // The chance that the feuders will spawn
