@@ -163,7 +163,7 @@ ttt_cryptozoologist_update_scoreboard 0   // Whether Cryptozoologists show dead 
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/dnr/tab_dnr.png) Detonator
-_Suggested_ By_: Sparth\
+_Suggested By_: Sparth\
 The Detonator is an special traitor role that has the ability to plant bombs on other players. Once all players have a bomb planted on them, the Detonator can sacrifice themselves to blow up all the planted bombs.
 \
 \
