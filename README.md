@@ -145,6 +145,23 @@ ttt_changeling_max_health      100 // The maximum amount of health a Changeling 
 ttt_changeling_change_time     60  // How long (in seconds) before a Changeling changes to their target's role
 ```
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/cyz/tab_cyz.png) Cryptozoologist
+_Suggested by_: .lanka\
+The Cryptozoologist is an independent role that can use their Tranquilizer Dart Gun to temporarily knock other players unconscious. Once they are unconscious, the Cryptozoologist then tags the player for further research. If they tag all other players (or their corpses) before the round ends, they win!
+\
+\
+**ConVars**
+```cpp
+ttt_cryptozoologist_enabled           0   // Whether or not a Cryptozoologist should spawn
+ttt_cryptozoologist_spawn_weight      1   // The weight assigned to spawning a Cryptozoologist
+ttt_cryptozoologist_min_players       0   // The minimum number of players required to spawn a Cryptozoologist
+ttt_cryptozoologist_starting_health   100 // The amount of health a Cryptozoologist starts with
+ttt_cryptozoologist_max_health        100 // The maximum amount of health a Cryptozoologist can have
+ttt_cryptozoologist_tag_time          3   // How long (in seconds) the Cryptozoologist needs to concentrate to tag a player
+ttt_cryptozoologist_can_see_jesters   0   // Whether jesters are revealed (via head icons, color/icon on the scoreboard, etc.) to Cryptozoologists
+ttt_cryptozoologist_update_scoreboard 0   // Whether Cryptozoologists show dead players as missing in action
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/dnr/tab_dnr.png) Detonator
 _Suggested_ By_: Sparth\
 The Detonator is an special traitor role that has the ability to plant bombs on other players. Once all players have a bomb planted on them, the Detonator can sacrifice themselves to blow up all the planted bombs.
