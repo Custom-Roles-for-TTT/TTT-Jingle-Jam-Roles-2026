@@ -62,7 +62,7 @@ end
 ROLE_IS_TARGETID_OVERRIDDEN[ROLE_HATFIELD] = function(ply, target, showJester)
     if not IsPlayer(target) then return end
 
-    local ally = GetAlliedRole(cli)
+    local ally = GetAlliedRole(ply)
     if ply:IsActiveHatfield() and (target:IsActiveFeuder() or (ally and target:IsRole(ally))) then
         return true, true, true
     end
@@ -71,7 +71,7 @@ end
 ROLE_IS_TARGETID_OVERRIDDEN[ROLE_MCCOY] = function(ply, target, showJester)
     if not IsPlayer(target) then return end
 
-    local ally = GetAlliedRole(cli)
+    local ally = GetAlliedRole(ply)
     if ply:IsActiveMcCoy() and (target:IsActiveFeuder() or (ally and target:IsRole(ally))) then
         return true, true, true
     end
