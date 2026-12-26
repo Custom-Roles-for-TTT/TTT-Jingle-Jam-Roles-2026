@@ -12,14 +12,26 @@ local feuders_limited_loot = GetConVar("ttt_feuders_limited_loot")
 -- TARGET ID --
 ---------------
 
+local function GetAlliedRole(ply)
+    local role = ply:GetRole()
+    local allies = ROLE_ALLIED_ROLES[role]
+    if not allies or #allies ~= 1 then return end
+    return allies[1]
+end
+
 local function Feuders_TTTTargetIDPlayerRoleIcon(ply, cli, role, noz, colorRole, hideBeggar, showJester, hideBodysnatcher)
     if not cli:IsActiveFeuder() then return end
     if ply == cli then return end
 
     if ply:IsActiveHatfield() then
-        return ROLE_HATFIELD, false
+        return ROLE_HATFIELD
     elseif ply:IsActiveMcCoy() then
-        return ROLE_MCCOY, cli:IsActiveMcCoy()
+        return ROLE_MCCOY
+    end
+
+    local ally = GetAlliedRole(cli)
+    if ally and ply:IsRole(ally) then
+        return ally
     end
 end
 
@@ -28,8 +40,10 @@ local function Feuders_TTTTargetIDPlayerRing(ent, cli, ringVisible)
     if not cli:IsActiveFeuder() then return end
     if ent == cli then return end
 
-    if ent:IsActiveFeuder() then
-        return true, ROLE_COLORS_RADAR[ent:GetRole()]
+    local ally = GetAlliedRole(cli)
+    local role = ent:GetRole()
+    if ent:IsActiveFeuder() or (ally == role) then
+        return true, ROLE_COLORS_RADAR[role]
     end
 end
 
@@ -38,8 +52,9 @@ local function Feuders_TTTTargetIDPlayerText(ent, cli, text, col)
     if not cli:IsActiveFeuder() then return end
     if ent == cli then return end
 
-    if ent:IsActiveFeuder() then
+    local ally = GetAlliedRole(cli)
         local role = ent:GetRole()
+    if ent:IsActiveFeuder() or (ally == role) then
         return utf8.upper(ROLE_STRINGS[role]), ROLE_COLORS_RADAR[role]
     end
 end
@@ -47,7 +62,8 @@ end
 ROLE_IS_TARGETID_OVERRIDDEN[ROLE_HATFIELD] = function(ply, target, showJester)
     if not IsPlayer(target) then return end
 
-    if ply:IsActiveHatfield() and target:IsActiveFeuder() then
+    local ally = GetAlliedRole(cli)
+    if ply:IsActiveHatfield() and (target:IsActiveFeuder() or (ally and target:IsRole(ally))) then
         return true, true, true
     end
 end
@@ -55,7 +71,8 @@ end
 ROLE_IS_TARGETID_OVERRIDDEN[ROLE_MCCOY] = function(ply, target, showJester)
     if not IsPlayer(target) then return end
 
-    if ply:IsActiveMcCoy() and target:IsActiveFeuder() then
+    local ally = GetAlliedRole(cli)
+    if ply:IsActiveMcCoy() and (target:IsActiveFeuder() or (ally and target:IsRole(ally))) then
         return true, true, true
     end
 end
@@ -68,18 +85,21 @@ local function Feuders_TTTScoreboardPlayerRole(ply, cli, color, roleFileName)
     if not cli:IsActiveFeuder() then return end
     if ply == cli then return end
 
-    if ply:IsFeuder() then
+    local ally = GetAlliedRole(cli)
         local role = ply:GetRole()
+    if ply:IsFeuder() or (ally == role) then
         return ROLE_COLORS_SCOREBOARD[role], ROLE_STRINGS_SHORT[role]
     end
 end
 
 ROLE_IS_SCOREBOARD_INFO_OVERRIDDEN[ROLE_HATFIELD] = function(ply, target)
-    return false, ply:IsActiveHatfield() and target:IsActiveFeuder()
+    local ally = GetAlliedRole(cli)
+    return false, ply:IsActiveHatfield() and (target:IsActiveFeuder() or (ally and target:IsRole(ally)))
 end
 
 ROLE_IS_SCOREBOARD_INFO_OVERRIDDEN[ROLE_MCCOY] = function(ply, target)
-    return false, ply:IsActiveMcCoy() and target:IsActiveFeuder()
+    local ally = GetAlliedRole(cli)
+    return false, ply:IsActiveMcCoy() and (target:IsActiveFeuder() or (ally and target:IsRole(ally)))
 end
 
 
