@@ -97,12 +97,12 @@ local function Feuders_TTTScoreboardPlayerRole(ply, cli, color, roleFileName)
 end
 
 ROLE_IS_SCOREBOARD_INFO_OVERRIDDEN[ROLE_HATFIELD] = function(ply, target)
-    local ally = GetAlliedRole(cli)
+    local ally = GetAlliedRole(ply)
     return false, ply:IsActiveHatfield() and (target:IsActiveFeuder() or (ally and target:IsRole(ally)))
 end
 
 ROLE_IS_SCOREBOARD_INFO_OVERRIDDEN[ROLE_MCCOY] = function(ply, target)
-    local ally = GetAlliedRole(cli)
+    local ally = GetAlliedRole(ply)
     return false, ply:IsActiveMcCoy() and (target:IsActiveFeuder() or (ally and target:IsRole(ally)))
 end
 
