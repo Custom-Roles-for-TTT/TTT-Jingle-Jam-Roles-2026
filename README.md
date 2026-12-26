@@ -135,7 +135,24 @@ ttt_detonator_plant_notify_delay_max      30  // The maximum delay before a play
 ttt_detonator_plant_notify_delay_min      10  // The minimum delay before a player is notified they've had a bomb planted on them
 ttt_detonator_plant_require_los           1   // Whether the Detonator requires line of sight with their target in order to plant a bomb on them
 ttt_detonator_plant_time                  8   // The amount of time (in seconds) the Detonator takes to plant a bomb on someone
+```
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/hfd/tab_hfd.png) Feuders (Hatfield / McCoy)
+_Suggested By_: Corvatile\
+The Feuders are independent roles that are stuck in the middle of a generational feud. The each want the other to die, but can't seem to do it themselves. When a player kills their feud rival, they join the team of that player and can give out weapons from their stash.
+\
+\
+**ConVars**
+```cpp
+ttt_feuders_enabled          0   // Whether or not the Feuders should spawn
+ttt_feuders_spawn_chance     0.1 // The chance that the feuders will spawn
+ttt_feuders_min_players      0   // The minimum number of players required to spawn the Feuders
+ttt_feuders_limited_loot     0   // Whether players can only open a single Feuder crate per round
+ttt_feuder_set_crate_owner   0   // Whether crates given by the feuder should be owned by them for the purposes of roles that react to the original weapon buyer (e.g the beggar)
+ttt_hatfield_starting_health 100 // The amount of health a Hatfield starts with
+ttt_hatfield_max_health      100 // The maximum amount of health a Hatfield can have
+ttt_mccoy_starting_health    100 // The amount of health a McCoy starts with
+ttt_mccoy_max_health         100 // The maximum amount of health a McCoy can have
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/trn/tab_trn.png) Trainer
