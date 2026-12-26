@@ -1,6 +1,10 @@
 local hook = hook
+local player = player
+local table = table
 
 local AddHook = hook.Add
+local PlayerIterator = player.Iterator
+local TableInsert = table.insert
 
 -------------
 -- CONVARS --
@@ -53,7 +57,7 @@ local function Feuders_TTTTargetIDPlayerText(ent, cli, text, col)
     if ent == cli then return end
 
     local ally = GetAlliedRole(cli)
-        local role = ent:GetRole()
+    local role = ent:GetRole()
     if ent:IsActiveFeuder() or (ally == role) then
         return utf8.upper(ROLE_STRINGS[role]), ROLE_COLORS_RADAR[role]
     end
@@ -86,7 +90,7 @@ local function Feuders_TTTScoreboardPlayerRole(ply, cli, color, roleFileName)
     if ply == cli then return end
 
     local ally = GetAlliedRole(cli)
-        local role = ply:GetRole()
+    local role = ply:GetRole()
     if ply:IsFeuder() or (ally == role) then
         return ROLE_COLORS_SCOREBOARD[role], ROLE_STRINGS_SHORT[role]
     end
@@ -126,6 +130,32 @@ AddHook("TTTSyncEventIDs", "Feuders_TTTSyncEventIDs", function()
         end})
 end)
 
+----------------
+-- WIN CHECKS --
+----------------
+
+-- If the feuder's ally has their own win, show this feuder as winning also for clarity
+local function Feuders_TTTScoringSecondaryWins(wintype, secondary_wins)
+    local feuder
+    for _, p in PlayerIterator() do
+        if not IsPlayer(p) then continue end
+        if not p:Alive() or p:IsSpec() then continue end
+        if not p:IsFeuder() then continue end
+
+        feuder = p
+        break
+    end
+
+    if not IsPlayer(feuder) then return end
+
+    local ally = GetAlliedRole(feuder)
+    if not ally then return end
+    if not WINS_BY_ROLE[ally] then return end
+    if WINS_BY_ROLE[ally] ~= wintype then return end
+
+    TableInsert(secondary_wins, feuder:GetRole())
+end
+
 --------------
 -- TUTORIAL --
 --------------
@@ -160,6 +190,7 @@ end)
 
 local hooks = {
     ["TTTScoreboardPlayerRole"] = Feuders_TTTScoreboardPlayerRole,
+    ["TTTScoringSecondaryWins"] = Feuders_TTTScoringSecondaryWins,
     ["TTTTargetIDPlayerRing"] = Feuders_TTTTargetIDPlayerRing,
     ["TTTTargetIDPlayerRoleIcon"] = Feuders_TTTTargetIDPlayerRoleIcon,
     ["TTTTargetIDPlayerText"] = Feuders_TTTTargetIDPlayerText
