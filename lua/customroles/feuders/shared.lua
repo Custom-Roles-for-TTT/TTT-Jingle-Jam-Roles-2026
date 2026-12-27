@@ -36,6 +36,9 @@ function SetFeuderTeam(ply, sourceRole)
         end
     end
 
+    -- Bust the weapons cache so the sync role changes take effect
+    WEPS.ResetWeaponsCache()
+
     UpdateRoleColours()
 
     if SERVER then
