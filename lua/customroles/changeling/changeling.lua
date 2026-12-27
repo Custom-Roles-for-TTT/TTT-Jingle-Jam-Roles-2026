@@ -66,7 +66,7 @@ ROLE_REGISTERED_HOOKS[ROLE_CHANGELING] = {
 -- CLEANUP --
 -------------
 
-AddHook("TTTPrepareRound", "Trainer_PrepareRound", function()
+AddHook("TTTPrepareRound", "Changeling_PrepareRound", function()
     for _, v in PlayerIterator() do
         ClearState(v)
     end

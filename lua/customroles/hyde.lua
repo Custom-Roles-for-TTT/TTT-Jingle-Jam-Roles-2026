@@ -96,7 +96,7 @@ if SERVER then
     -- CLEANUP --
     -------------
 
-    AddHook("TTTPrepareRound", "Trainer_PrepareRound", function()
+    AddHook("TTTPrepareRound", "Hyde_PrepareRound", function()
         for _, v in PlayerIterator() do
             v:ClearProperty("TTTHydeTransformTime", v)
             timer.Remove("TTTHydeTransform_" .. v:SteamID64())

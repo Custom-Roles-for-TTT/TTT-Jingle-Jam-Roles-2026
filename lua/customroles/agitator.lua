@@ -98,7 +98,7 @@ if SERVER then
     -- CLEANUP --
     -------------
 
-    AddHook("TTTPrepareRound", "Trainer_PrepareRound", function()
+    AddHook("TTTPrepareRound", "Agitator_PrepareRound", function()
         for _, v in PlayerIterator() do
             v:ClearProperty("TTTAgitatorCooldown")
             timer.Remove("TTTAgitatorShoot_" .. v:SteamID64())
