@@ -90,7 +90,7 @@ if SERVER then
     -- CLEANUP --
     -------------
 
-    AddHook("TTTPrepareRound", "Trainer_PrepareRound", function()
+    AddHook("TTTPrepareRound", "Jekyll_PrepareRound", function()
         for _, v in PlayerIterator() do
             v:ClearProperty("TTTJekyllTransformTime", v)
             timer.Remove("TTTJekyllTransform_" .. v:SteamID64())
