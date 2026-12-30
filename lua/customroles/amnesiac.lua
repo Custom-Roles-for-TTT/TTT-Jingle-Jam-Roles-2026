@@ -1,3 +1,5 @@
+AddCSLuaFile()
+
 local hook = hook
 local math = math
 local player = player
@@ -54,7 +56,7 @@ ROLE.translations = {
     ["english"] = {
         ["amnesiac_config_ability_alignment_x"] = "Ability position, X-axis alignment",
         ["amnesiac_config_ability_offset_y"] = "Ability position, Y-axis offset",
-        ["amnesiac_config_ability_offset_reset"] = "Reset ability position to default",
+        ["amnesiac_config_ability_offset_reset"] = "Reset ability position to default"
     }
 }
 

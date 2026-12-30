@@ -1,3 +1,5 @@
+AddCSLuaFile()
+
 local hook = hook
 local math = math
 local net = net
