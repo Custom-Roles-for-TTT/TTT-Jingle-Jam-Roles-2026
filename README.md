@@ -130,9 +130,24 @@ ttt_amnesiac_swap_enabled                1   // Whether the "Swap positions" eff
 ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" effect is enabled
 ```
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/bdy/tab_bdy.png) Bodyguard
+_Suggested by_: Spaaz\
+The Bodyguard is a special innocent role that provides a protective aura which intercepts all damage that is targeting nearby detectives and detective-like roles. Even weapons that would normally cause instant death will redirect, if possible.
+\
+\
+**ConVars**
+```cpp
+ttt_bodyguard_enabled         0   // Whether or not a Bodyguard should spawn
+ttt_bodyguard_spawn_weight    1   // The weight assigned to spawning a Bodyguard
+ttt_bodyguard_min_players     0   // The minimum number of players required to spawn a Bodyguard
+ttt_bodyguard_starting_health 100 // The amount of health a Bodyguard starts with
+ttt_bodyguard_max_health      100 // The maximum amount of health a Bodyguard can have
+ttt_bodyguard_aura_radius     6   // The radius of the Bodyguard's aura in meters
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/clg/tab_clg.png) Changeling
 _Suggested by_: Spaaz\
-The Changeling is a special innocent role can choose a player whose role is unknown and become that role after a short delay. If they die before the delay finishes, however, their role remains unchanged.
+The Changeling is a special innocent role that can choose a player whose role is unknown and become that role after a short delay. If they die before the delay finishes, however, their role remains unchanged.
 \
 \
 **ConVars**
