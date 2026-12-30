@@ -3,11 +3,13 @@ AddCSLuaFile()
 local hook = hook
 local math = math
 local player = player
+local table = table
 
 local AddHook = hook.Add
 local MathCos = math.cos
 local MathSin = math.sin
 local PlayerIterator = player.Iterator
+local TableHasValue = table.HasValue
 
 local ROLE = {}
 
@@ -85,7 +87,7 @@ if SERVER then
             -- If we have an entity causing damage that persists after killing the bodyguard,
             -- remove it so it cannot continue
             local att = dmginfo:GetAttacker()
-            if IsValid(att) and table.HasValue(removeClasses, att:GetClass()) then
+            if IsValid(att) and TableHasValue(removeClasses, att:GetClass()) then
                 SafeRemoveEntity(att)
             end
         end
