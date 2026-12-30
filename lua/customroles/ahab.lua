@@ -849,7 +849,7 @@ if CLIENT then
             local indepColor = GetRoleTeamColor(ROLE_TEAM_INDEPENDENT)
             local html = ROLE_STRINGS[ROLE_AHAB] .. " starts on the <span style='color: rgb(" .. jesterColor.r .. ", " .. jesterColor.g .. ", " .. jesterColor.b .. ")'>" .. LANG.GetTranslation("jester") .. " team</span>."
             html = html .. "<span style='display: block; margin-top: 10px;'>Once another player deals enough damage to them, they become an <span style='color: rgb(" .. indepColor.r .. ", " .. indepColor.g .. ", " .. indepColor.b .. ")'>" .. LANG.GetTranslation("independent") .. "</span> who must hunt their attacker down with harpoons.</span>"
-            html = html .. "<span style='display: block; margin-top: 10px;'>After throwing a harpoon, " .. ROLE_STRINGS[ROLE_AHAB] .. " is given a new harpoon after a set time or, optionally, after spending a set time in close proximity to their target</span>"
+            html = html .. "<span style='display: block; margin-top: 10px;'>After throwing a harpoon, " .. ROLE_STRINGS[ROLE_AHAB] .. " is given a new harpoon after a set time or, optionally, after spending a set time in close proximity to their target.</span>"
             return html
         end
     end)
