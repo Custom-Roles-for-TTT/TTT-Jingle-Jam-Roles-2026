@@ -13,17 +13,20 @@ end
 function SetFeuderTeam(ply, sourceRole)
     local role =  ply:GetRole()
     local roleTeam = player.GetRoleTeam(sourceRole, true)
+    TRAITOR_ROLES[role] = roleTeam == ROLE_TEAM_TRAITOR
+    INNOCENT_ROLES[role] = roleTeam == ROLE_TEAM_INNOCENT
+    MONSTER_ROLES[role] = roleTeam == ROLE_TEAM_MONSTER
+    -- This should never happen, but just in case...
+    JESTER_ROLES[role] = roleTeam == ROLE_TEAM_JESTER
+    INDEPENDENT_ROLES[role] = roleTeam == ROLE_TEAM_INDEPENDENT
+
+    ROLE_HAS_PASSIVE_WIN[role] = nil
+
     if roleTeam == ROLE_TEAM_TRAITOR then
-        TRAITOR_ROLES[role] = true
         ROLE_SHOP_SYNC_ROLES[role] = {ROLE_TRAITOR}
     elseif roleTeam == ROLE_TEAM_INNOCENT then
-        INNOCENT_ROLES[role] = true
         ROLE_SHOP_SYNC_ROLES[role] = {ROLE_DETECTIVE}
     else
-        MONSTER_ROLES[role] = roleTeam == ROLE_TEAM_MONSTER
-        -- This should never happen, but just in case...
-        JESTER_ROLES[role] = roleTeam == ROLE_TEAM_JESTER
-        INDEPENDENT_ROLES[role] = roleTeam == ROLE_TEAM_INDEPENDENT
         ROLE_SHOP_SYNC_ROLES[role] = {sourceRole}
 
         -- Jesters and Independents aren't really teams so we use this
