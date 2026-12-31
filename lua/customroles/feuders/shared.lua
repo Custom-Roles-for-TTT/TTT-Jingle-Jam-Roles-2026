@@ -67,7 +67,7 @@ if CLIENT then
     end)
 end
 
-function ResetFeuderTeam(role)
+local function ResetFeuderTeam(role)
     TRAITOR_ROLES[role] = false
     MONSTER_ROLES[role] = false
     JESTER_ROLES[role] = false

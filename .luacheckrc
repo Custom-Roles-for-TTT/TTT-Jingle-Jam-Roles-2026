@@ -1395,7 +1395,6 @@ globals = {
     "ROLE_MCCOY",
     "ROLE_TRAINER",
     "WIN_TRAINER",
-    "ResetFeuderTeam",
     "SetFeuderTeam"
 }
 std = {
