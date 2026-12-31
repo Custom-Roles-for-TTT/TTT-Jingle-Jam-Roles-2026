@@ -106,7 +106,6 @@ ROLE_IS_SCOREBOARD_INFO_OVERRIDDEN[ROLE_MCCOY] = function(ply, target)
     return false, ply:IsActiveMcCoy() and (target:IsActiveFeuder() or (ally and target:IsRole(ally)))
 end
 
-
 -------------
 -- SCORING --
 -------------
@@ -122,7 +121,8 @@ AddHook("TTTSyncEventIDs", "Feuders_TTTSyncEventIDs", function()
         text = function(e)
             return PT("ev_feuders", {
                 nick = e.nic,
-                role = ROLE_STRINGS_EXT[e.rol]
+                role = ROLE_STRINGS_EXT[e.rol],
+                teamname = e.tname
             })
         end,
         icon = function(e)
