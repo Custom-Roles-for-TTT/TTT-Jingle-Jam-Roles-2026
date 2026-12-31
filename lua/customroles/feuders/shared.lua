@@ -53,12 +53,15 @@ end
 if CLIENT then
     net.Receive("TTT_FeuderTeamChange", function()
         local sourceRole = net.ReadInt(util.RoleBits())
+        local roleTeam = player.GetRoleTeam(sourceRole, true)
+        local roleTeamName = GetRoleTeamName(roleTeam)
         local ply = net.ReadPlayer()
         local role = ply:GetRole()
         CLSCORE:AddEvent({
             id = EVENT_FEUDERCHANGED,
             rol = role,
-            nic = ply:Nick()
+            nic = ply:Nick(),
+            tname = roleTeamName
         })
 
         SetFeuderTeam(ply, sourceRole)
@@ -144,7 +147,7 @@ ROLE.convars = {
 
 ROLE.translations = {
     ["english"] = {
-        ["ev_feuders"] = "{nick} ({role}) changed teams",
+        ["ev_feuders"] = "{nick} ({role}) changed to the {teamname} team",
         ["feuder_crate_name"] = "Weapons Crate",
         ["feuder_crate_hint"] = "Press '{usekey}' to receive item"
     }
