@@ -16,9 +16,11 @@ function SetFeuderTeam(ply, sourceRole)
     if roleTeam == ROLE_TEAM_TRAITOR then
         TRAITOR_ROLES[role] = true
         ROLE_SHOP_SYNC_ROLES[role] = {ROLE_TRAITOR}
+        ROLE_HAS_PASSIVE_WIN[role] = nil
     elseif roleTeam == ROLE_TEAM_INNOCENT then
         INNOCENT_ROLES[role] = true
         ROLE_SHOP_SYNC_ROLES[role] = {ROLE_DETECTIVE}
+        ROLE_HAS_PASSIVE_WIN[role] = nil
     else
         MONSTER_ROLES[role] = roleTeam == ROLE_TEAM_MONSTER
         -- This should never happen, but just in case...
