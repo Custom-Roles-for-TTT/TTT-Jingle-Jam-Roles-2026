@@ -130,6 +130,25 @@ ttt_amnesiac_swap_enabled                1   // Whether the "Swap positions" eff
 ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" effect is enabled
 ```
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/cap/tab_cap.png) Capitalist
+_Suggested by_: ShadowPrincessVT\
+The Capitalist is an independent role who causes shop prices to double!\
+But if someone were to slip them a little money... maybe that would change for them.\
+Joins the team of whoever bribes them and has healing items to help their new team.
+\
+\
+**ConVars**
+```cpp
+ttt_capitalist_enabled           0   // Whether or not a Capitalist should spawn
+ttt_capitalist_spawn_weight      1   // The weight assigned to spawning a Capitalist
+ttt_capitalist_min_players       0   // The minimum number of players required to spawn a Capitalist
+ttt_capitalist_starting_health   100 // The amount of health a Capitalist starts with
+ttt_capitalist_max_health        100 // The maximum amount of health a Capitalist can have
+ttt_capitalist_warn              1   // Whether to announce that there is a Capitalist in the round
+ttt_capitalist_can_see_jesters   0   // Whether jesters are revealed (via head icons, color/icon on the scoreboard, etc.) to Capitalists
+ttt_capitalist_update_scoreboard 0   // Whether Capitalists show dead players as missing in action
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/clg/tab_clg.png) Changeling
 _Suggested by_: Spaaz\
 The Changeling is a special innocent role can choose a player whose role is unknown and become that role after a short delay. If they die before the delay finishes, however, their role remains unchanged.
