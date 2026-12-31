@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/ttt/roles/bdy/icon_bdy"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$translucent" 1
+}

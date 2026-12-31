@@ -1,3 +1,5 @@
+AddCSLuaFile()
+
 local hook = hook
 local math = math
 local player = player
@@ -54,7 +56,7 @@ ROLE.translations = {
     ["english"] = {
         ["amnesiac_config_ability_alignment_x"] = "Ability position, X-axis alignment",
         ["amnesiac_config_ability_offset_y"] = "Ability position, Y-axis offset",
-        ["amnesiac_config_ability_offset_reset"] = "Reset ability position to default",
+        ["amnesiac_config_ability_offset_reset"] = "Reset ability position to default"
     }
 }
 
@@ -761,7 +763,7 @@ elseif CLIENT then
 
         local html = "The " .. ROLE_STRINGS[ROLE_AMNESIAC] .. " is a member of the <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>" .. T("innocent") .. " team</span> who has an unknown randomly generated ability."
 
-        html = html .. "<span style='display: block; margin-top: 10px;'>Their ability is revealed to them letter by letter over <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>" .. amnesiac_ability_reveal_time:GetInt() .. " seconds</span>."
+        html = html .. "<span style='display: block; margin-top: 10px;'>Their ability is revealed to them letter by letter over <span style='color: rgb(" .. roleColor.r .. ", " .. roleColor.g .. ", " .. roleColor.b .. ")'>" .. amnesiac_ability_reveal_time:GetInt() .. " seconds</span>.</span>"
 
         return html
     end)
