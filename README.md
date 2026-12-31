@@ -131,7 +131,7 @@ ttt_amnesiac_unlimitedammo_enabled       1   // Whether the "Unlimited ammo" eff
 ```
 
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/bdy/tab_bdy.png) Bodyguard
-_Suggested by_: Spaaz\
+_Suggested by_: BoboMcGraw\
 The Bodyguard is a special innocent role that provides a protective aura which intercepts all damage that is targeting nearby detectives and detective-like roles. Even weapons that would normally cause instant death will redirect, if possible.
 \
 \
