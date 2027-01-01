@@ -1,6 +1,8 @@
 local hook = hook
+local player = player
 
 local AddHook = hook.Add
+local PlayerIterator = player.Iterator
 
 -----------------
 -- TEAM CHANGE --
@@ -13,17 +15,20 @@ end
 function SetFeuderTeam(ply, sourceRole)
     local role =  ply:GetRole()
     local roleTeam = player.GetRoleTeam(sourceRole, true)
+    TRAITOR_ROLES[role] = roleTeam == ROLE_TEAM_TRAITOR
+    INNOCENT_ROLES[role] = roleTeam == ROLE_TEAM_INNOCENT
+    MONSTER_ROLES[role] = roleTeam == ROLE_TEAM_MONSTER
+    -- This should never happen, but just in case...
+    JESTER_ROLES[role] = roleTeam == ROLE_TEAM_JESTER
+    INDEPENDENT_ROLES[role] = roleTeam == ROLE_TEAM_INDEPENDENT
+
+    ROLE_HAS_PASSIVE_WIN[role] = nil
+
     if roleTeam == ROLE_TEAM_TRAITOR then
-        TRAITOR_ROLES[role] = true
         ROLE_SHOP_SYNC_ROLES[role] = {ROLE_TRAITOR}
     elseif roleTeam == ROLE_TEAM_INNOCENT then
-        INNOCENT_ROLES[role] = true
         ROLE_SHOP_SYNC_ROLES[role] = {ROLE_DETECTIVE}
     else
-        MONSTER_ROLES[role] = roleTeam == ROLE_TEAM_MONSTER
-        -- This should never happen, but just in case...
-        JESTER_ROLES[role] = roleTeam == ROLE_TEAM_JESTER
-        INDEPENDENT_ROLES[role] = roleTeam == ROLE_TEAM_INDEPENDENT
         ROLE_SHOP_SYNC_ROLES[role] = {sourceRole}
 
         -- Jesters and Independents aren't really teams so we use this
@@ -36,12 +41,11 @@ function SetFeuderTeam(ply, sourceRole)
         end
     end
 
-    -- Bust the weapons cache so the sync role changes take effect
-    WEPS.ResetWeaponsCache()
-
     UpdateRoleColours()
 
     if SERVER then
+        -- Bust the weapons cache so the sync role changes take effect
+        WEPS.ResetWeaponsCache()
         ply:ConCommand("ttt_reset_weapons_cache")
         net.Start("TTT_FeuderTeamChange")
             net.WriteInt(sourceRole, util.RoleBits())
@@ -53,19 +57,22 @@ end
 if CLIENT then
     net.Receive("TTT_FeuderTeamChange", function()
         local sourceRole = net.ReadInt(util.RoleBits())
+        local roleTeam = player.GetRoleTeam(sourceRole, true)
+        local roleTeamName = GetRoleTeamName(roleTeam)
         local ply = net.ReadPlayer()
         local role = ply:GetRole()
         CLSCORE:AddEvent({
             id = EVENT_FEUDERCHANGED,
             rol = role,
-            nic = ply:Nick()
+            nic = ply:Nick(),
+            tname = roleTeamName
         })
 
         SetFeuderTeam(ply, sourceRole)
     end)
 end
 
-function ResetFeuderTeam(role)
+local function ResetFeuderTeam(role)
     TRAITOR_ROLES[role] = false
     MONSTER_ROLES[role] = false
     JESTER_ROLES[role] = false
@@ -144,7 +151,7 @@ ROLE.convars = {
 
 ROLE.translations = {
     ["english"] = {
-        ["ev_feuders"] = "{nick} ({role}) changed teams",
+        ["ev_feuders"] = "{nick} ({role}) changed to the {teamname} team",
         ["feuder_crate_name"] = "Weapons Crate",
         ["feuder_crate_hint"] = "Press '{usekey}' to receive item"
     }
@@ -188,3 +195,64 @@ AddHook("TTTRoleSpawnsArtificially", "Feuders_TTTRoleSpawnsArtificially", functi
         end
     end
 end)
+
+----------------------
+-- RESPAWN HANDLING --
+----------------------
+
+-- If a feuder respawns, reset the teams and everything
+if SERVER then
+    util.AddNetworkString("TTT_FeudersPlayerSpawn")
+
+    AddHook("PlayerSpawn", "Feuders_PlayerSpawn", function(ply, transition)
+        if transition then return end
+        if not IsPlayer(ply) then return end
+        if not ply:IsFeuder() then return end
+
+        ResetFeuderTeam(ROLE_HATFIELD)
+        ResetFeuderTeam(ROLE_MCCOY)
+
+        net.Start("TTT_FeudersPlayerSpawn")
+            net.WritePlayer(ply)
+        net.Broadcast()
+
+        -- Bust the weapons cache so reverting the sync role changes takes effect
+        WEPS.ResetWeaponsCache()
+
+        UpdateRoleColours()
+    end)
+end
+
+if CLIENT then
+    net.Receive("TTT_FeudersPlayerSpawn", function()
+        local ply = net.ReadPlayer()
+
+        ResetFeuderTeam(ROLE_HATFIELD)
+        ResetFeuderTeam(ROLE_MCCOY)
+
+        UpdateRoleColours()
+
+        local roleTeamName = GetRoleTeamName(ROLE_TEAM_INDEPENDENT)
+        for _, p in PlayerIterator() do
+            if not IsPlayer(p) then continue end
+            if not p:IsFeuder() then continue end
+
+            p:ConCommand("ttt_reset_weapons_cache")
+
+            if p ~= ply then
+                CLSCORE:AddEvent({
+                    id = EVENT_FEUDERCHANGED,
+                    rol = p:GetRole(),
+                    nic = p:Nick(),
+                    tname = roleTeamName
+                })
+
+                local name = "Your rival"
+                if IsPlayer(ply) then
+                    name = ply:Nick()
+                end
+                p:QueueMessage(MSG_PRINTBOTH, name .. " has respawned so the feud is back on!")
+            end
+        end
+    end)
+end
