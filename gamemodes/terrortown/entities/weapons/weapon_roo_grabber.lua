@@ -125,8 +125,13 @@ function SWEP:PrimaryAttack()
         hitEnt.TTTKangarooEquipment = hitEnt.equipment_items
         hitEnt:SetProperty("TTTKangarooGrabbed", owner:SteamID64(), hitEnt)
         hitEnt:SetProperty("TTTKangarooGrabStart", CurTime(), hitEnt)
-        hitEnt:QueueMessage(MSG_PRINTBOTH, "You have been grabbed by " .. owner:Nick() .. "!")
+        hitEnt:QueueMessage(MSG_PRINTBOTH, "You have been grabbed by " .. owner:Nick() .. ", the " .. ROLE_STRINGS[ROLE_KANGAROO] .. "!")
         owner:SetProperty("TTTKangarooHeld", hitEnt:SteamID64(), owner)
+
+        if self.PAPUpgrade then
+            hitEnt:QueueMessage(MSG_PRINTBOTH, "The " .. ROLE_STRINGS[ROLE_KANGAROO] .. " has healed you to full health!")
+            hitEnt:SetHealth(hitEnt:GetMaxHealth())
+        end
 
         local cooldown = self.DeviceCooldownConVar:GetInt()
         if cooldown > 0 then
