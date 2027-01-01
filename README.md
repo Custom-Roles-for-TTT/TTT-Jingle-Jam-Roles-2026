@@ -228,6 +228,29 @@ ttt_hyde_shop_random_percent 0   // The percent chance that a weapon in the shop
 ttt_hyde_shop_random_enabled 0   // Whether shop randomization should run for Mr. Hyde
 ```
 
+## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/roo/tab_roo.png) Kangaroo
+_Suggested by_: CamelChip\
+The Kangaroo is a special detective role that can protect another player by grabbing them and placing them in their pouch.\
+The Kangaroo can let their held player out at any time, and the held player can choose to leave after being in the pouch for some time.
+\
+\
+**ConVars**
+```cpp
+ttt_kangaroo_enabled             0   // Whether or not a Kangaroo should spawn
+ttt_kangaroo_spawn_weight        1   // The weight assigned to spawning a Kangaroo
+ttt_kangaroo_min_players         0   // The minimum number of players required to spawn a Kangaroo
+ttt_kangaroo_starting_health     100 // The amount of health a Kangaroo starts with
+ttt_kangaroo_max_health          100 // The maximum amount of health a Kangaroo can have
+ttt_kangaroo_credits_starting    1   // The number of credits a Kangaroo should start with
+ttt_kangaroo_jump_bonus          40  // The amount of extra jump power a Kangaroo should have
+ttt_kangaroo_melee_damage_bonus  1   // Damage bonus that the Kangaroo has when using melee weapons (e.g. 0.5 = 50% extra damage)
+ttt_kangaroo_melee_push_bonus    395 // The amount of extra melee push power a Kangaroo should have
+ttt_kangaroo_release_time        15  // The amount of time (in seconds) before a Kangaroo's held player can release themselves
+ttt_kangaroo_shop_sync           0   // Whether Kangaroos should have all weapons that vanilla Detectives have in their weapon shop
+ttt_kangaroo_shop_random_percent 0   // The percent chance that a weapon in the shop will not be shown for the Kangaroo
+ttt_kangaroo_shop_random_enabled 0   // Whether shop randomization should run for the Kangaroo
+```
+
 ## ![Role Icon](/gamemodes/terrortown/content/materials/vgui/ttt/roles/mil/tab_mil.png) Milkman
 _Suggested by_: MarioXHK\
 The Milkman is a special detective role that only has a tenuous link to the innocent team. When times are tough and they see that loss is inevitable, they will automatically jump teams and become a special traitor instead.
